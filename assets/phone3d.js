@@ -55,6 +55,7 @@ export function createPhone(canvas,screenURL,opt){
    const fh=2*Math.tan(cam.fov*Math.PI/360)*nd;const ppx=(AH+2*EX)/fh;
    g.position.x+=(P.cx-cx)/ppx;g.position.y-=(P.cy-cy)/ppx;}
   if(P.dy){const fh=2*Math.tan(cam.fov*Math.PI/360)*(cam.position.z-g.position.z);g.position.y-=P.dy/((AH+2*EX)/fh)}
+  if(P.dx){const fh=2*Math.tan(cam.fov*Math.PI/360)*(cam.position.z-g.position.z);g.position.x+=P.dx/((AH+2*EX)/fh)}
   const dd=cam.position.z-g.position.z;cam.near=Math.max(1,dd-120);cam.far=dd+120;cam.updateProjectionMatrix();
  }
  function ext(e){EX=e;cam.aspect=AW/(AH+2*EX);fx()}
