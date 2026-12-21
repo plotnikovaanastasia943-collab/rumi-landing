@@ -120,15 +120,15 @@
 #rumiM .mchip{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 22px 0 18px;border-radius:27px;font-size:19px!important;transform:rotate(var(--r,0deg));background:var(--g);color:#fff;font:500 16px/20px Inter;white-space:nowrap}
 #rumiM .mchip i{width:10px;height:10px;border-radius:50%;background:#3DD68C}
 #rumiM .mchip.y i{background:#FFC24D}
-#rumiM .m3{height:330svh;background:#fff;text-align:center}
-#rumiM .m3s{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;padding:48px 0 28px;overflow:hidden}
+#rumiM .m3{background:linear-gradient(180deg,#D8F0FF 0,#fff 160px);text-align:center;padding:72px 0 64px}
+#rumiM .m3s{display:flex;flex-direction:column;align-items:center}
 #rumiM .m3h{position:relative;width:100%;height:96px;flex:none}
 #rumiM .m3h h2{position:absolute!important;left:0;right:0;top:0;opacity:0;will-change:opacity,transform}
-#rumiM .m3v{position:relative;flex:1;min-height:0;width:100%;margin-top:24px;overflow:hidden}
-#rumiM .m3t{position:absolute;inset:0;display:flex;will-change:transform}
-#rumiM .m3t>div{flex:none;width:100%;height:100%;display:flex;justify-content:center}
-#rumiM .m3t img{height:100%;width:auto;max-width:78%;object-fit:contain;object-position:top}
-#rumiM .m3d{display:flex;gap:8px;margin-top:20px}#rumiM .m3d i{width:8px;height:8px;border-radius:50%;background:#C9DCEB;transition:background .3s,width .3s}#rumiM .m3d i.on{width:24px;border-radius:4px;background:var(--g)}
+#rumiM .m3v{width:100%;margin-top:24px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}#rumiM .m3v::-webkit-scrollbar{display:none}
+#rumiM .m3t{display:flex;padding:0 18vw}
+#rumiM .m3t>div{flex:none;width:64vw;display:flex;justify-content:center;scroll-snap-align:center;scroll-snap-stop:always;transition:opacity .3s,transform .3s}#rumiM .m3t>div:not(.on){opacity:.45;transform:scale(.92)}
+#rumiM .m3t img{width:100%;height:auto;max-width:300px}
+#rumiM .m3d{display:flex;gap:8px;margin-top:20px}#rumiM .m3d i{cursor:pointer;width:8px;height:8px;border-radius:50%;background:#C9DCEB;transition:background .3s,width .3s}#rumiM .m3d i.on{width:24px;border-radius:4px;background:var(--g)}
 #rumiM .m3 h2{font-size:28px;line-height:28px}
 #rumiM .m4{padding:48px 12px 12px;background:#fff}
 #rumiM .mcard{position:relative;border-radius:40px;corner-shape:squircle;background:var(--blue);padding:24px 20px 32px;color:#fff;text-align:center}
@@ -295,11 +295,13 @@ if(MQ.matches){(function(){
   if(q>0.2&&!von){von=true;if(!v.src)v.src=BASE+'ball.mp4';var p=v.play();if(p&&p.catch)p.catch(function(){})} else if(q<0.05&&von){von=false;v.pause()}}
  var s3=M.querySelector('.m3'), t3=M.querySelector('.m3t'), h3=[].slice.call(M.querySelectorAll('.m3h h2')), d3=[].slice.call(M.querySelectorAll('.m3d i'));
  function ez(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
- function f3(){var r=s3.getBoundingClientRect(), p=cl(-r.top/(r.height-innerHeight)), k=ez(cl((p-0.18)/0.2))+ez(cl((p-0.58)/0.2));
-  t3.style.transform='translateX('+(-k*100).toFixed(3)+'%)';
-  h3.forEach(function(h,i){var d=k-i, o=cl(1-Math.abs(d)*2.2);h.style.opacity=o.toFixed(3);h.style.transform='translateY('+(-d*36).toFixed(1)+'px)'});
-  var n=Math.round(k);d3.forEach(function(d,i){d.classList.toggle('on',i===n)})}
- function all(){ff();f3()}
+ var v3=M.querySelector('.m3v'), sl3=[].slice.call(t3.children);
+ function f3(){var w=sl3[0].offsetWidth||1, k=Math.max(0,Math.min(2,v3.scrollLeft/w)), n=Math.round(k);
+  h3.forEach(function(h,i){var d=k-i, o=cl(1-Math.abs(d)*2.2);h.style.opacity=o.toFixed(3);h.style.transform='translateY('+(-d*24).toFixed(1)+'px)'});
+  d3.forEach(function(d,i){d.classList.toggle('on',i===n)}); sl3.forEach(function(e,i){e.classList.toggle('on',i===n)})}
+ v3.addEventListener('scroll',function(){requestAnimationFrame(f3)},{passive:true});
+ d3.forEach(function(d,i){d.addEventListener('click',function(){v3.scrollTo({left:i*sl3[0].offsetWidth,behavior:'smooth'})})});
+ function all(){ff()}f3();
  var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;all()})}},{passive:true});addEventListener('resize',all);all();
 })();return}
 R.querySelectorAll('[data-rumi]').forEach(function(el){el.src=BASE+el.getAttribute('data-rumi')});
