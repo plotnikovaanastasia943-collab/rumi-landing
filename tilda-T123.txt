@@ -87,6 +87,73 @@
 #rumi4 .scr,#rumi4 .ph,#rumi4 .phr,#rumi4 .isl,#rumi4 .chip,#rumi4 .pl,#rumi4 .circ{pointer-events:none} /* decoration never blocks the buttons */
 #rumi4 .fin{position:absolute;left:50%;top:0;width:1920px;height:124px;transform-origin:0 0}
 #rumi4 .hint{position:fixed;right:16px;bottom:16px;background:#fff;border-radius:12px;padding:8px 12px;font:500 13px Inter;color:#5b6670;z-index:9}
+/* ---------- phones: a separate, calm layout (no storyboard, nothing overlaps) ---------- */
+#rumiM{display:none}
+@media (max-width:599px){
+#rumi4 .scene,#rumi4 .scene2,#rumi4 .fbar,#rumi4 .hint{display:none!important}
+#rumiM{display:block;overflow:hidden}
+}
+#rumiM img{display:block;max-width:none}
+#rumiM .mh{position:relative;min-height:100svh;display:flex;flex-direction:column;padding:16px 0 40px;background:radial-gradient(130% 70% at 50% 34%,#fff 30%,#F2FAFF 62%,#CDEBFF 100%)}
+#rumiM .mtop{display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:44px}
+#rumiM .mlogo{width:88px;height:auto}
+#rumiM .mpill{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:20px;corner-shape:superellipse(1.4);background:var(--g);color:#fff;font:600 15px/20px Inter;text-decoration:none}
+#rumiM .mtxt{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px 32px;text-align:center}
+#rumiM h1,#rumiM h2,#rumiM p{position:static;left:auto;top:auto;width:auto;text-align:center}
+#rumiM h1 span,#rumiM h2 span{display:block}
+#rumiM h1{font:600 40px/36px Inter;letter-spacing:-.055em;color:var(--g);text-wrap:balance}
+#rumiM h1 span{color:#98B0C9}
+#rumiM .msub{margin-top:16px;font:400 17px/24px Inter;color:var(--g);text-wrap:balance;max-width:320px}
+#rumiM .mcta{margin-top:28px;display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 40px;border-radius:28px;corner-shape:superellipse(1.4);background:var(--blue);color:#fff;font:600 17px/22px Inter;text-decoration:none}
+#rumiM .mrow{position:relative;height:190px;overflow:hidden}
+#rumiM .mtrack{position:absolute;left:0;top:0;display:flex;gap:12px;animation:rmq 42s linear infinite;will-change:transform}
+#rumiM .mtrack img{width:150px;height:150px;flex:none}
+#rumiM .mtrack img:nth-child(even){margin-top:36px}
+@keyframes rmq{to{transform:translateX(-50%)}}
+#rumiM .m2{padding:56px 0 48px;background:radial-gradient(120% 60% at 50% 45%,#D3EEFF 30%,#fff 100%);text-align:center}
+#rumiM h2{font:600 32px/30px Inter;letter-spacing:-.05em;color:var(--g);padding:0 20px;text-wrap:balance}
+#rumiM h2 span{color:#98B0C9}
+#rumiM .mtilt{width:86%;height:auto;margin:24px auto 0}
+#rumiM .mchips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 8px;padding:24px 16px 0}
+#rumiM .mchip{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 14px;border-radius:22px;background:var(--g);color:#fff;font:500 16px/20px Inter;white-space:nowrap}
+#rumiM .mchip i{width:8px;height:8px;border-radius:50%;background:#3DD68C}
+#rumiM .mchip.y i{background:#FFC24D}
+#rumiM .m3{padding:64px 0 24px;background:radial-gradient(120% 30% at 50% 0,rgba(215,239,254,.75),rgba(215,239,254,0)),#fff;text-align:center}
+#rumiM .mstep+.mstep{margin-top:72px}
+#rumiM .m3 h2{font-size:28px;line-height:28px}
+#rumiM .mscr{width:64%;height:auto;margin:28px auto 0}
+#rumiM .m4{padding:48px 12px 12px;background:#fff}
+#rumiM .mcard{position:relative;border-radius:40px;corner-shape:squircle;background:var(--blue);padding:24px 20px 32px;color:#fff;text-align:center}
+#rumiM .mballs{display:flex;justify-content:space-between;align-items:flex-start;height:120px}
+#rumiM .mballs img:first-child{width:120px;height:120px}
+#rumiM .mballs img:last-child{width:88px;height:88px;margin-top:20px}
+#rumiM .mcard h2{color:#fff;padding:0;margin-top:24px}
+#rumiM .mcard h2 span{color:rgba(255,255,255,.6)}
+#rumiM .ms4{margin-top:16px;font:400 17px/24px Inter;color:rgba(255,255,255,.85);text-wrap:balance}
+#rumiM form{margin-top:28px;display:flex;flex-direction:column;gap:10px}
+#rumiM form input{width:100%;height:56px;border:0;border-radius:28px;corner-shape:superellipse(1.4);padding:0 22px;font:400 17px Inter;color:var(--g);background:#fff;outline:none}
+#rumiM form button{width:100%;height:56px;border:0;border-radius:28px;corner-shape:superellipse(1.4);background:var(--g);color:#fff;font:600 17px Inter;cursor:pointer}
+#rumiM .magree{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:10px;font:400 min(14px,3.5vw)/18px Inter;white-space:nowrap;color:rgba(255,255,255,.85);text-align:left}
+#rumiM .magree input{appearance:none;-webkit-appearance:none;margin:0;width:22px;height:22px;flex:none;border-radius:6px;background:#fff;display:grid;place-items:center}
+#rumiM .magree input:checked::after{content:"";width:11px;height:6px;border:solid var(--g);border-width:0 0 2px 2px;transform:translateY(-2px) rotate(-45deg)}
+#rumiM .magree a{color:#fff;text-decoration:none}
+#rumiM .msent{display:none;margin-top:28px;min-height:122px;align-items:center;justify-content:center;font:600 28px/32px Inter;letter-spacing:-.03em}
+#rumiM .mcard.isSent form,#rumiM .mcard.isSent .magree{display:none}#rumiM .mcard.isSent .msent{display:flex}
+#rumiM .mfoot{position:relative;height:100svh;min-height:560px;background:#fff;overflow:hidden}
+#rumiM .mvid{position:absolute;inset:0;clip-path:circle(22% at 50% 42%);background:#2a2a2a center/cover;will-change:clip-path}
+#rumiM .mvid video{width:100%;height:100%;object-fit:cover;display:block}
+#rumiM .mvid i{position:absolute;inset:0;background:#000;opacity:0}
+#rumiM .mfin{position:absolute;left:20px;right:20px;bottom:24px;color:#fff;opacity:0}
+#rumiM .mfin img{width:120px;height:auto}
+#rumiM .mlinks{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;font:400 15px/20px Inter;color:rgba(255,255,255,.85)}
+#rumiM .mlinks a{color:#fff;text-decoration:none}
+#rumiM .msoc{display:flex;gap:10px;width:100%}
+#rumiM .msoc a{display:block;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--g)}
+#rumiM .msoc svg{display:block;width:44px;height:44px}
+#rumiM [data-rv]{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+#rumiM [data-rv].in{opacity:1;transform:none}
+#rumiM .mchip[data-rv]{transform:translateY(16px) scale(.9)}#rumiM .mchip[data-rv].in{transform:none}
+@media (prefers-reduced-motion:reduce){#rumiM .mtrack{animation:none}#rumiM [data-rv]{opacity:1;transform:none;transition:none}}
 </style>
 <div id="rumi4">
  <div class="scene">
@@ -140,6 +207,46 @@
    </div>
   </div>
  </section>
+ <div id="rumiM">
+  <header class="mh">
+   <div class="mtop"><img class="mlogo" alt="руми" data-rm="rumi-snap.webp"><a class="mpill" href="#zapisM" data-mgo>Записаться</a></div>
+   <div class="mtxt">
+    <h1>Помогаем найти соседа <span>для жизни вместе</span></h1>
+    <p class="msub">Подбираем по быту и знакомим вживую, до переезда</p>
+    <a class="mcta" href="#zapisM" data-mgo>Записаться</a>
+   </div>
+   <div class="mrow" aria-hidden="true"><div class="mtrack"></div></div>
+  </header>
+  <section class="m2">
+   <h2 data-rv>Сразу видно, <span>что у вас общего в быту</span></h2>
+   <img class="mtilt" data-rv alt="Анкета в приложении руми" data-rm="m-tilt.webp">
+   <div class="mchips">
+    <span class="mchip" data-rv><i></i>Дома тихо</span><span class="mchip" data-rv><i></i>Уборка раз в неделю</span><span class="mchip" data-rv><i></i>Гости редко</span><span class="mchip y" data-rv><i></i>Днём дома</span><span class="mchip y" data-rv><i></i>Отбой после полуночи</span>
+   </div>
+  </section>
+  <section class="m3">
+   <div class="mstep"><h2 data-rv>Выбирайте по быту, <span>чтобы спорить не о посуде, а о сериалах</span></h2><img class="mscr" data-rv alt="Лента людей" data-rm="m-lenta.webp"></div>
+   <div class="mstep"><h2 data-rv>Познакомьтесь вживую, <span>подберём время и место</span></h2><img class="mscr" data-rv alt="Встреча" data-rm="m-vstrecha.webp"></div>
+   <div class="mstep"><h2 data-rv>Договоритесь на берегу, <span>а мы сохраним ваши правила</span></h2><img class="mscr" data-rv alt="Дом и правила" data-rm="m-dom.webp"></div>
+  </section>
+  <section class="m4" id="zapisM">
+   <div class="mcard" data-rv>
+    <div class="mballs"><img alt="" data-rm="b4l.webp"><img alt="" data-rm="b4r.webp"></div>
+    <h2>Обрети не просто соседей, <span>а настоящих друзей</span></h2>
+    <p class="ms4">Оставьте почту, и мы напишем, когда откроем подбор</p>
+    <form id="r4formM" onsubmit="return false"><input type="email" placeholder="Ваша почта" aria-label="Ваша почта" required><button type="submit">Записаться</button></form>
+    <label class="magree"><input type="checkbox" form="r4formM" required aria-label="Согласие на обработку персональных данных"><span>Даю <a href="#" onclick="return false">согласие на обработку перс. данных</a></span></label>
+    <div class="msent" role="status">Ура, вы с нами! Скоро напишем</div>
+   </div>
+  </section>
+  <footer class="mfoot">
+   <div class="mvid"><video muted playsinline loop preload="none"></video><i></i></div>
+   <div class="mfin">
+    <img alt="руми" data-rm="logo-white.png">
+    <div class="mlinks"><span class="msoc"><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="4.2"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg></a><a href="#" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.6 16.3c-4.6 0-7.2-3.1-7.3-8.3h2.3c.1 3.8 1.7 5.4 3.1 5.7V8h2.2v3.3c1.4-.2 2.8-1.6 3.2-3.3h2.1c-.4 2-1.8 3.5-2.9 4.1 1.1.5 2.8 1.8 3.4 4.2h-2.4c-.5-1.6-1.8-2.8-3.4-2.9v2.9h-.3Z"/></svg></a></span><a href="#">Политика конфиденциальности</a><span>руми, 2026</span></div>
+   </div>
+  </footer>
+ </div>
  <div class="fbar" id="r4bar"><div class="fin" id="r4barin">
     <div class="abs hdr">
       <nav><a href="#match" data-go="about">Подбор</a><a href="#how" data-go="how">Как это работает</a></nav>
@@ -148,11 +255,35 @@
     <img class="abs logo" alt="руми" data-rumi="rumi-snap.webp" data-go="top" role="link" tabindex="0" aria-label="Наверх">
 </div></div>
 </div>
-<script>window.RUMI_BASE='https://cdn.jsdelivr.net/gh/plotnikovaanastasia943-collab/rumi-landing@90ac4c934131fdddea96beae886e13698dc4c76f/assets/';</script>
+<script>window.RUMI_BASE='https://cdn.jsdelivr.net/gh/plotnikovaanastasia943-collab/rumi-landing@8ceea48b9ab83d420d8d65cfd6204cadf7dc78e5/assets/';</script>
 <script>
 (function(){
 var R=document.getElementById('rumi4');
 var BASE=(window.RUMI_BASE||'assets/');
+var MQ=matchMedia('(max-width:599px)');
+if(MQ.addEventListener)MQ.addEventListener('change',function(){location.reload()});
+if(MQ.matches){(function(){
+ var M=document.getElementById('rumiM');
+ M.querySelectorAll('[data-rm]').forEach(function(el){el.src=BASE+el.getAttribute('data-rm')});
+ // hero: a slow endless row of photo circles under the text
+ var tr=M.querySelector('.mtrack'), pics=['hero-h1.webp','c3.webp','hero-h2.webp','c6.webp','hero-h3.webp','c2.webp','hero-h4.webp','c8.webp'];
+ pics.concat(pics).forEach(function(s){var i=new Image();i.alt='';i.src=BASE+s;tr.appendChild(i)});
+ // gentle reveal on scroll
+ var rv=[].slice.call(M.querySelectorAll('[data-rv]'));
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target,d=0;if(el.classList.contains('mchip'))d=60*[].indexOf.call(el.parentNode.children,el);setTimeout(function(){el.classList.add('in')},d);io.unobserve(el)}})},{rootMargin:'0px 0px -12% 0px'});rv.forEach(function(e){io.observe(e)})}
+ else rv.forEach(function(e){e.classList.add('in')});
+ // «Записаться» → the e-mail form
+ M.addEventListener('click',function(e){var a=e.target.closest('[data-mgo]');if(!a)return;e.preventDefault();var c=document.getElementById('zapisM');window.scrollTo({top:c.getBoundingClientRect().top+scrollY-16,behavior:'smooth'});
+  var em=M.querySelector('#r4formM input'),t0=Date.now();(function w(){if(Date.now()-t0>900){try{em.focus({preventScroll:true})}catch(_){}}else requestAnimationFrame(w)})()});
+ // footer: the circle with the film opens up to the whole screen
+ var ft=M.querySelector('.mfoot'), vb=M.querySelector('.mvid'), v=vb.querySelector('video'), sh=vb.querySelector('i'), fin=M.querySelector('.mfin'), von=false;
+ vb.style.backgroundImage='url('+BASE+'ball-poster.webp)'; v.poster=BASE+'ball-poster.webp';
+ function cl(x){return x<0?0:x>1?1:x}
+ function ff(){var r=ft.getBoundingClientRect(), h=innerHeight, q=cl((h-r.top)/r.height), g=cl((q-0.35)/0.6); g=g<.5?4*g*g*g:1-Math.pow(-2*g+2,3)/2;
+  vb.style.clipPath='circle('+(22+(80-22)*g).toFixed(2)+'% at 50% '+(42+8*g).toFixed(2)+'%)'; sh.style.opacity=(0.45*g).toFixed(3); fin.style.opacity=cl((g-0.75)/0.25).toFixed(3);
+  if(q>0.2&&!von){von=true;if(!v.src)v.src=BASE+'ball.mp4';var p=v.play();if(p&&p.catch)p.catch(function(){})} else if(q<0.05&&von){von=false;v.pause()}}
+ var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;ff()})}},{passive:true});addEventListener('resize',ff);ff();
+})();return}
 R.querySelectorAll('[data-rumi]').forEach(function(el){el.src=BASE+el.getAttribute('data-rumi')});
 var circs=[].slice.call(R.querySelectorAll('.circ'));
 ['hero-h1.webp','hero-h2.webp','hero-h3.webp','hero-h4.webp'].forEach(function(s,i){circs[i].style.backgroundImage='url('+BASE+s+')'});
@@ -331,20 +462,23 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fit
 frame(); frame2(); window.RUMI4_DBG=function(){return [!!P3,P,PE]};
 })();
 /* e-mail form: hands the address to a hidden Tilda form block on the page (if there is one), then shows «Вы в списке» */
-(function(){var R=document.getElementById('rumi4');if(!R)return;var f=document.getElementById('r4form'),ag=R.querySelector('.agree'),ok=document.getElementById('r4sent'),busy=false;
- function place(){var top=f.offsetTop,bot=ag.offsetTop+ag.offsetHeight;ok.style.left=f.offsetLeft+'px';ok.style.top=top+'px';ok.style.width=f.offsetWidth+'px';ok.style.height=Math.max(f.offsetHeight,bot-top)+'px'}
+(function(){var R=document.getElementById('rumi4');if(!R)return;
  function unlock(){var d=document.documentElement,bd=document.body;[d,bd].forEach(function(el){[].slice.call(el.classList).forEach(function(c){if(/popup|scroll-?lock|locked|t-body_/i.test(c))el.classList.remove(c)});var t=parseInt(el.style.top)||0;if(el.style.position==='fixed'){el.style.position='';el.style.top='';el.style.width='';if(t)scrollTo(0,-t)}el.style.overflow='';el.style.height=''});
   [].forEach.call(document.querySelectorAll('.t-form-success-popup,.t-popup_show'),function(p){p.classList.remove('t-popup_show');p.style.display='none'})}
- function done(){busy=false;place();R.classList.add('isSent');var n=0,iv=setInterval(function(){unlock();if(++n>40)clearInterval(iv)},100)}
+ function bind(f,show){var busy=false;function done(){busy=false;show();var n=0,iv=setInterval(function(){unlock();if(++n>40)clearInterval(iv)},100)}
  f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;var em=f.querySelector('input[type=email]').value.trim();if(!em)return;busy=true;
   var tf=[].filter.call(document.querySelectorAll('form'),function(x){return !R.contains(x)&&x.querySelector('input[type=email],input[name=Email],input[name=email]')})[0];
   if(!tf){done();return}
   var ti=tf.querySelector('input[type=email],input[name=Email],input[name=email]');ti.value=em;ti.dispatchEvent(new Event('input',{bubbles:true}));
   [].forEach.call(tf.querySelectorAll('input[type=checkbox]'),function(c){c.checked=true});
-  window.rumiDone=function(){done()};tf.setAttribute('data-success-callback','window.rumiDone');
+  window.rumiDone=function(){if(busy)done()};tf.setAttribute('data-success-callback','window.rumiDone');
   var b=tf.querySelector('[type=submit]');if(b)b.click();else if(tf.requestSubmit)tf.requestSubmit();
   var w=0,wv=setInterval(function(){var pp=document.querySelector('.t-form-success-popup');if(busy&&pp&&(pp.classList.contains('t-popup_show')||/popup-showed/.test(document.body.className)))done();if(++w>120)clearInterval(wv)},100);
-  setTimeout(function(){if(busy)done()},8000)});
+  setTimeout(function(){if(busy)done()},8000)})}
+ var f=document.getElementById('r4form'),ag=R.querySelector('.agree'),ok=document.getElementById('r4sent');
+ function place(){var top=f.offsetTop,bot=ag.offsetTop+ag.offsetHeight;ok.style.left=f.offsetLeft+'px';ok.style.top=top+'px';ok.style.width=f.offsetWidth+'px';ok.style.height=Math.max(f.offsetHeight,bot-top)+'px'}
+ bind(f,function(){place();R.classList.add('isSent')});
+ var fm=document.getElementById('r4formM');if(fm)bind(fm,function(){fm.closest('.mcard').classList.add('isSent')});
  addEventListener('resize',function(){if(R.classList.contains('isSent'))place()});
 })();
 </script>
