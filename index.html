@@ -78,6 +78,8 @@
 #rumi4 .ball video{display:block;width:100%;height:100%;object-fit:cover}
 #rumi4 .bshade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
 #rumi4 .flogo{left:calc(var(--p40,40px) - var(--ex,0px));top:calc(1080px + var(--ey,0px) - var(--p40,40px) - 72px);width:160px;opacity:0}
+#rumi4 .fslog{left:calc(var(--p40,40px) - var(--ex,0px));top:calc(1080px + var(--ey,0px) - var(--p40,40px) - 72px - 56px - 168px);font:600 96px/84px Inter;letter-spacing:-.05em;color:#fff;white-space:nowrap;opacity:0;pointer-events:none}
+#rumi4 .fslog span{display:block;text-wrap:balance;color:rgba(255,255,255,.6)}
 #rumi4 .flinks{left:auto;right:calc(var(--p40,40px) - var(--ex,0px));top:auto;bottom:calc(var(--p40,40px) - var(--ey,0px) + 5px);display:flex;align-items:center;gap:32px;font:400 24px/32px Inter;color:#fff;opacity:0}
 #rumi4 .flinks .soc{display:flex;gap:12px}
 #rumi4 .flinks .soc a{display:block;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--g);transition:background .2s,color .2s}
@@ -156,6 +158,8 @@
 #rumiM .mvid i{position:absolute;inset:0;background:#000;opacity:0}
 #rumiM .mfin{position:absolute;left:20px;right:20px;bottom:24px;color:#fff;opacity:0}
 #rumiM .mfin img{width:120px;height:auto}
+#rumiM .mslog{margin:0 0 28px;font:600 40px/38px Inter;letter-spacing:-.05em;color:#fff}
+#rumiM .mslog span{display:block;text-wrap:balance;color:rgba(255,255,255,.6)}
 #rumiM .mlinks{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;font:400 15px/20px Inter;color:rgba(255,255,255,.85)}
 #rumiM .mlinks a{color:#fff;text-decoration:none}
 #rumiM .msoc{display:flex;gap:10px;width:100%}
@@ -223,6 +227,7 @@
     <img class="abs bimg" data-f4 alt="" data-rumi="b4l.webp" style="left:94px;top:271px;width:269px;height:269px">
     <img class="abs bimg" data-f4 alt="" data-rumi="b4r.webp" style="left:1570px;top:311px;width:211px;height:211px">
     <div class="abs ball" id="r4ball" style="left:261px;top:506px;width:205px;height:205px"><video id="r4bv" muted playsinline loop preload="auto"></video><i class="bshade" id="r4bshade"></i></div>
+    <div class="abs fslog" id="r4fslog">Найди соседа,<span>с которым хочется домой</span></div>
     <img class="abs flogo" id="r4flogo" alt="руми" data-rumi="logo-white.png">
     <div class="abs flinks" id="r4flinks"><span class="soc"><a href="https://www.instagram.com/rumi.app_official/" target="_blank" rel="noopener" aria-label="Instagram" class="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="4.2"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg></a><a href="https://vk.ru/club244429496" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.6 16.3c-4.6 0-7.2-3.1-7.3-8.3h2.3c.1 3.8 1.7 5.4 3.1 5.7V8h2.2v3.3c1.4-.2 2.8-1.6 3.2-3.3h2.1c-.4 2-1.8 3.5-2.9 4.1 1.1.5 2.8 1.8 3.4 4.2h-2.4c-.5-1.6-1.8-2.8-3.4-2.9v2.9h-.3Z"/></svg></a></span><a class="pol" href="#privacy" data-pol="privacy">Политика конфиденциальности</a><span>руми, 2026</span></div>
    </div>
@@ -261,6 +266,7 @@
   <footer class="mfoot">
    <div class="mvid"><video muted playsinline loop preload="none"></video><i></i></div>
    <div class="mfin">
+    <p class="mslog">Найди соседа,<span>с которым хочется домой</span></p>
     <img alt="руми" data-rm="logo-white.png">
     <div class="mlinks"><span class="msoc"><a href="https://www.instagram.com/rumi.app_official/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="4.2"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></svg></a><a href="https://vk.ru/club244429496" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.6 16.3c-4.6 0-7.2-3.1-7.3-8.3h2.3c.1 3.8 1.7 5.4 3.1 5.7V8h2.2v3.3c1.4-.2 2.8-1.6 3.2-3.3h2.1c-.4 2-1.8 3.5-2.9 4.1 1.1.5 2.8 1.8 3.4 4.2h-2.4c-.5-1.6-1.8-2.8-3.4-2.9v2.9h-.3Z"/></svg></a></span><a href="#privacy" data-pol="privacy">Политика конфиденциальности</a><span>руми, 2026</span></div>
    </div>
@@ -392,6 +398,7 @@ function layout(){
  var fl=document.getElementById('r4flinks'), fo=document.getElementById('r4flogo');
  st(fl,{left:'calc(var(--p40) - var(--ex,0px))',right:'auto',width:'calc('+AW+'px - 2*var(--p40))',flexWrap:'wrap',gap:'24px 32px',font:'400 28px/36px Inter'});
  st(fo,{width:'200px',top:'calc('+AH+'px + var(--ey,0px) - var(--p40) - '+(fl.offsetHeight+32+90)+'px)'});
+ var fs=document.getElementById('r4fslog'); st(fs,{whiteSpace:'normal',width:'calc('+AW+'px - 2*var(--p40))',font:'600 '+(ph?76:88)+'px/'+(ph?70:80)+'px Inter',top:'0px'}); st(fs,{top:'calc('+AH+'px + var(--ey,0px) - var(--p40) - '+(fl.offsetHeight+32+90+48+fs.offsetHeight)+'px)'});
  L={PA:PAt,PA2:Object.assign({},PAt,{cy:PAt.cy-AH*0.4}),PB:PBt,PC:PCt,CP:CPt,SL:SLt,CK:CK,CC:[c,AH*0.55],hu:AH*0.75,ball:ballP,bc:[c,AH*0.45],up:AH*0.95,dmin:0};
 }
 addEventListener('resize',function(){fit();sizeP3();frame();frame2()});
@@ -460,7 +467,7 @@ function frame(){
  
 }
 /* block 4 → footer: the ball opens up into the whole screen */
-var f4=[].slice.call(R.querySelectorAll('[data-f4]')), flogo=document.getElementById('r4flogo'), flinks=document.getElementById('r4flinks');
+var f4=[].slice.call(R.querySelectorAll('[data-f4]')), flogo=document.getElementById('r4flogo'), fslog=document.getElementById('r4fslog'), flinks=document.getElementById('r4flinks');
 function frame2(){
  var tot=scene2.offsetHeight-stage2.clientHeight, q=cl(-scene2.getBoundingClientRect().top/tot);
  var g=ease(seg(q,0.12,0.82));
@@ -475,7 +482,7 @@ function frame2(){
  if(q>0.03&&!bvOn){bvOn=true;try{bv.currentTime=0;var pr=bv.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}
  else if(q<=0.005&&bvOn){bvOn=false;bv.pause();try{bv.currentTime=0}catch(e){}}
  document.getElementById('r4bshade').style.opacity=0.5*g; // light shade over the film once it fills the screen
- var fo=ease(seg(q,0.72,0.92)); flogo.style.opacity=fo; flinks.style.opacity=fo; var hn=document.getElementById('r4hint'); if(hn) hn.style.opacity=1-ease(seg(q,0.6,0.75));
+ var fo=ease(seg(q,0.72,0.92)); flogo.style.opacity=fo; flinks.style.opacity=fo; fslog.style.opacity=fo; var hn=document.getElementById('r4hint'); if(hn) hn.style.opacity=1-ease(seg(q,0.6,0.75));
  var bo=1-seg(q,0.40,0.58), bar=document.getElementById('r4bar'); bar.style.opacity=bo; bar.style.visibility=bo>0?'visible':'hidden';
 }
 /* navigation: menu items scroll to their stop frames, «Записаться» goes to the e-mail form */
