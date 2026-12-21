@@ -184,9 +184,9 @@ var art=R.querySelector('.art'), stage=R.querySelector('.stage'), scene=R.queryS
 var art2=document.getElementById('r4art2'), stage2=R.querySelector('.stage2'), scene2=R.querySelector('.scene2');
 var S1=1,S2=1,AW=1920,AH=1080,TALL=false,L={};
 /* layout: wide screens use the 1920×1080 storyboard; portrait screens (phones, tablets) get their own artboard AW×AH that fills the screen */
-var REC=[];function st(el,o){for(var k in o){el.style[k]=o[k];REC.push([el,k])}}
+var REC=[];function st(el,o){for(var k in o){REC.push([el,k,el.style[k]]);el.style[k]=o[k]}}
 function fit(){
- REC.forEach(function(r){r[0].style[r[1]]=''});REC=[];
+ for(var ri=REC.length-1;ri>=0;ri--){var r=REC[ri];r[0].style[r[1]]=r[2]}REC=[];
  var vw=stage.clientWidth, vh=stage.clientHeight; TALL=vw/vh<0.9;
  if(TALL){AW=vw<600?800:1100;AH=Math.round(AW*vh/vw);S1=vw/AW}else{AW=1920;AH=1080;S1=Math.min(vw/1920,vh/1080)}
  [art,art2].forEach(function(a){a.style.width=AW+'px';a.style.height=AH+'px'});
