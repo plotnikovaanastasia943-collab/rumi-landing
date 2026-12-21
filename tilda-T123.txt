@@ -133,7 +133,7 @@
     <label class="abs agree" data-f4><input type="checkbox" form="r4form" required aria-label="Согласие на обработку персональных данных"><span>Даю <a href="#" onclick="return false">согласие на обработку перс. данных</a></span></label>
     <form class="abs form" id="r4form" data-f4 onsubmit="return false"><input type="email" placeholder="Ваша почта" aria-label="Ваша почта"><button type="submit">Записаться</button></form>
     <img class="abs bimg" data-f4 alt="" data-rumi="b4l.webp" style="left:94px;top:271px;width:269px;height:269px">
-    <img class="abs bimg" data-f4 alt="" data-rumi="b4r.webp" style="left:1570px;top:445px;width:211px;height:211px">
+    <img class="abs bimg" data-f4 alt="" data-rumi="b4r.webp" style="left:1570px;top:311px;width:211px;height:211px">
     <div class="abs ball" id="r4ball" style="left:261px;top:506px;width:205px;height:205px"><video id="r4bv" muted playsinline loop preload="auto"></video><i class="bshade" id="r4bshade"></i></div>
     <img class="abs flogo" id="r4flogo" alt="руми" data-rumi="logo-white.png">
     <div class="abs ff" id="r4ff"><form id="r4form2" onsubmit="return false"><input type="email" placeholder="Ваша почта" aria-label="Ваша почта"><button type="submit">Записаться</button></form><label class="agree"><input type="checkbox" form="r4form2" required aria-label="Согласие на обработку персональных данных"><span>Даю <a href="#" onclick="return false">согласие на обработку перс. данных</a></span></label></div>
@@ -220,7 +220,7 @@ function layout(){
  var cT=170, cardEl=R.querySelector('.card'), h4=R.querySelector('.h4'), s4=R.querySelector('.s4'), form=document.getElementById('r4form'), agree=R.querySelector('.agree');
  var bl=R.querySelector('img[data-rumi="b4l.webp"]'), br=R.querySelector('img[data-rumi="b4r.webp"]');
  var dL=ph?210:250, dS=ph?150:180, ballP=[56+dL-40,cT+40+dL-50,dS];
- st(bl,{left:'56px',top:(cT+40)+'px',width:dL+'px',height:dL+'px'});st(br,{left:(AW-56-dS)+'px',top:(cT+110)+'px',width:dS+'px',height:dS+'px'});
+ st(bl,{left:'56px',top:(cT+40)+'px',width:dL+'px',height:dL+'px'});st(br,{left:(AW-56-dS)+'px',top:(cT+24)+'px',width:dS+'px',height:dS+'px'});
  st(ballEl,{left:ballP[0]+'px',top:ballP[1]+'px',width:dS+'px',height:dS+'px'});
  var y=ballP[1]+dS+56;
  st(h4,{left:'56px',width:(AW-112)+'px',top:y+'px',font:'600 '+(ph?66:76)+'px/'+(ph?62:72)+'px Inter'});y+=h4.offsetHeight+24;
