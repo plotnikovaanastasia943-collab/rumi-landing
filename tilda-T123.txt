@@ -91,21 +91,17 @@
     <div class="abs bg bgF" id="r4bgF" style="opacity:0"></div>
     <div class="abs bg bg2" id="r4bg2" style="opacity:0"></div>
     <div class="abs bg bg3" id="r4bg3" style="opacity:0"></div>
-
     <h2 class="abs h72 h2b" id="r4h2" style="opacity:0">Сразу видно,<br><span>что у вас общего</span></h2>
-
-    <div class="abs chip" data-chip data-x="700" data-y="492" data-r="10.7"><i></i>Дома тихо</div>
-    <div class="abs chip" data-chip data-x="540" data-y="711" data-r="-3"><i></i>Уборка раз в неделю</div>
-    <div class="abs chip" data-chip data-x="606" data-y="805" data-r="-9.8"><i></i>Гости редко</div>
-    <div class="abs chip y" data-chip data-x="1268" data-y="830" data-r="-6.7"><i></i>Днём дома</div>
-    <div class="abs chip y" data-chip data-x="1262" data-y="900" data-r="5.6"><i></i>Отбой после полуночи</div>
+    <div class="abs chip" data-chip data-x="630" data-y="492" data-r="10.7"><i></i>Дома тихо</div>
+    <div class="abs chip" data-chip data-x="470" data-y="711" data-r="-3"><i></i>Уборка раз в неделю</div>
+    <div class="abs chip" data-chip data-x="536" data-y="805" data-r="-9.8"><i></i>Гости редко</div>
+    <div class="abs chip y" data-chip data-x="1238" data-y="830" data-r="-6.7"><i></i>Днём дома</div>
+    <div class="abs chip y" data-chip data-x="1232" data-y="900" data-r="5.6"><i></i>Отбой после полуночи</div>
     <canvas class="abs" id="r4p3" style="left:0;top:0;width:1920px;height:1080px;display:block;pointer-events:none"></canvas>
-
     <div class="abs circ" data-c="0" style="left:180px;top:880px"></div>
     <div class="abs circ" data-c="1" style="left:444px;top:782px"></div>
     <div class="abs circ" data-c="2" style="left:1180px;top:782px"></div>
     <div class="abs circ" data-c="3" style="left:1444px;top:880px"></div>
-
     <!-- block 3: phone + screens carousel -->
     <div class="abs ph" id="r4ph"></div>
     <div class="abs scr" data-s="0"><img alt="" data-rumi="ph-lenta.webp"></div>
@@ -113,19 +109,15 @@
     <div class="abs scr" data-s="2"><img alt="" data-rumi="ph-dom.webp?v=2"></div>
     <i class="abs phr" id="r4phr"><i style="position:absolute;left:-20px;top:116px;width:5px;height:33px;border-radius:3px 0 0 3px;background:linear-gradient(90deg,#3e4248,#5d6168)"></i><i style="position:absolute;left:-20px;top:171px;width:5px;height:52px;border-radius:3px 0 0 3px;background:linear-gradient(90deg,#3e4248,#5d6168)"></i><i style="position:absolute;left:-20px;top:239px;width:5px;height:52px;border-radius:3px 0 0 3px;background:linear-gradient(90deg,#3e4248,#5d6168)"></i><i style="position:absolute;left:367px;top:181px;width:5px;height:84px;border-radius:0 3px 3px 0;background:linear-gradient(90deg,#5d6168,#3e4248)"></i></i>
     <i class="abs isl" id="r4isl"></i>
-
     <h1 class="abs" data-g="hero">Помогаем найти соседа<br><span>для жизни вместе</span></h1>
     <p class="abs sub" data-g="hero">Подбираем по быту и знакомим вживую, до переезда</p>
     <a class="abs cta" data-g="hero" href="#zapis" data-go="form">Записаться</a>
-
-
     <h2 class="abs h72 h3t" data-b3="0">Выбирайте по быту,<br><span>чтобы спорить не о посуде, а о сериалах</span></h2>
     <h2 class="abs h72 h3t" data-b3="1">Познакомьтесь вживую,<br><span>подберём время и место</span></h2>
     <h2 class="abs h72 h3t" data-b3="2">Договоритесь на берегу,<br><span>а мы сохраним ваши правила</span></h2>
    </div>
   </div>
  </div>
-
  <section class="scene2" id="zapis">
   <div class="stage2">
    <div class="art" id="r4art2">
@@ -150,7 +142,7 @@
     <img class="abs logo" alt="руми" data-rumi="rumi-snap.webp" data-go="top" role="link" tabindex="0" aria-label="Наверх">
 </div></div>
 </div>
-<script>window.RUMI_BASE='https://cdn.jsdelivr.net/gh/plotnikovaanastasia943-collab/rumi-landing@cadf0907d29cff22a44c011da1d3ed743d75bdb2/assets/';</script>
+<script>window.RUMI_BASE='https://cdn.jsdelivr.net/gh/plotnikovaanastasia943-collab/rumi-landing@ec97dca9c05ac7bab372674e17972776c7a09a8b/assets/';</script>
 <script>
 (function(){
 var R=document.getElementById('rumi4');
@@ -163,11 +155,11 @@ var bvOn=false;
 
 /* ---------- the phone: a real 3D model (three.js), the screen is the crisp app screen ---------- */
 var lowRes=false, P3=null, cv3=document.getElementById('r4p3'), lastKey='', needR=true;
-import(new URL(BASE+'phone3d.js?v=10',document.baseURI).href).then(function(m){P3=m.createPhone(cv3,BASE+'ph-lenta.webp',{fov:50,onload:function(){sizeP3();needR=true;frame()}});sizeP3();frame()});
-function sizeP3(){if(!P3)return;var E=Math.ceil(Math.max(0,(stage.clientHeight/S1-AH)/2));cv3.style.top=(-E)+'px';cv3.style.width=AW+'px';cv3.style.height=(AH+2*E)+'px';P3.art(AW,AH);P3.ext(E);var k=Math.min(2,(window.devicePixelRatio||1))*S1, w=Math.round(Math.min(3600,AW*k)), h=Math.round(w*(AH+2*E)/AW);P3.size(w,h);needR=true}
+import(new URL(BASE+'phone3d.js?v=11',document.baseURI).href).then(function(m){P3=m.createPhone(cv3,BASE+'ph-lenta.webp',{fov:50,onload:function(){sizeP3();needR=true;frame()}});sizeP3();frame()});
+function sizeP3(){if(!P3)return;var E=Math.ceil(Math.max(0,(stage.clientHeight/S1-AH)/2)+SH);cv3.style.top=(-E)+'px';cv3.style.width=AW+'px';cv3.style.height=(AH+2*E)+'px';P3.art(AW,AH);P3.ext(E);var k=Math.min(2,(window.devicePixelRatio||1))*S1, w=Math.round(Math.min(3600,AW*k)), h=Math.round(w*(AH+2*E)/AW);P3.size(w,h);needR=true}
 var art=R.querySelector('.art'), stage=R.querySelector('.stage'), scene=R.querySelector('.scene');
 var art2=document.getElementById('r4art2'), stage2=R.querySelector('.stage2'), scene2=R.querySelector('.scene2');
-var S1=1,S2=1,AW=1920,AH=1080,TALL=false,L={};
+var SH=0,S1=1,S2=1,AW=1920,AH=1080,TALL=false,L={};
 /* layout: wide screens use the 1920×1080 storyboard; portrait screens (phones, tablets) get their own artboard AW×AH that fills the screen */
 var REC=[];function st(el,o){for(var k in o){el.style[k]=o[k];REC.push([el,k])}}
 function fit(){
@@ -175,10 +167,10 @@ function fit(){
  var vw=stage.clientWidth, vh=stage.clientHeight; TALL=vw/vh<0.9;
  if(TALL){AW=vw<600?800:1100;AH=Math.round(AW*vh/vw);S1=vw/AW}else{AW=1920;AH=1080;S1=Math.min(vw/1920,vh/1080)}
  [art,art2].forEach(function(a){a.style.width=AW+'px';a.style.height=AH+'px'});
- art.style.transform='scale('+S1+') translate('+(-AW/2)+'px,'+(-AH/2)+'px)';
+ SH=TALL?0:Math.round(0.75*Math.max(0,(vh/S1-1080)/2)); art.style.transform='scale('+S1+') translate('+(-AW/2)+'px,'+(-AH/2-SH)+'px)';
  if(TALL){art.style.setProperty('--ox','960px');art.style.setProperty('--oy',AH+'px');art2.style.setProperty('--ox','960px');art2.style.setProperty('--oy',AH+'px')}
- else{art.style.setProperty('--ox',Math.ceil(Math.max(0,(vw/S1-1920)/2))+8+'px');art.style.setProperty('--oy',Math.ceil(Math.max(0,(vh/S1-1080)/2))+8+'px')}
- var bi=document.getElementById('r4barin'),sb=TALL?innerWidth/AW:Math.min(innerWidth/1920,innerHeight/1080);bi.style.width=AW+'px';bi.style.transform='scale('+sb+') translateX('+(-AW/2)+'px)';bi.style.top=TALL?'0px':Math.max(0,(innerHeight-1080*sb)/2)+'px';
+ else{art.style.setProperty('--ox',Math.ceil(Math.max(0,(vw/S1-1920)/2))+8+'px');art.style.setProperty('--oy',Math.ceil(Math.max(0,(vh/S1-1080)/2))+SH+8+'px')}
+ var bi=document.getElementById('r4barin'),sb=TALL?innerWidth/AW:Math.min(innerWidth/1920,innerHeight/1080);bi.style.width=AW+'px';bi.style.transform='scale('+sb+') translateX('+(-AW/2)+'px)';bi.style.top=TALL?'0px':Math.max(0,(innerHeight-1080*sb)/2-SH*S1)+'px';
  S2=TALL?stage2.clientWidth/AW:Math.min(stage2.clientWidth/1920,stage2.clientHeight/1080);art2.style.transform='scale('+S2+') translate('+(-AW/2)+'px,'+(-AH/2)+'px)';
  art2.style.setProperty('--p40',((TALL?24:40)/S2)+'px');art2.style.setProperty('--ex',Math.max(0,(stage2.clientWidth/S2-AW)/2)+'px');art2.style.setProperty('--ey',Math.max(0,(stage2.clientHeight/S2-AH)/2)+'px');
  layout();}
@@ -207,9 +199,9 @@ function layout(){
  // block 2: heading on top, tilted phone below, chips around it
  var h2=document.getElementById('r4h2'); st(h2,{left:'40px',width:(AW-80)+'px',top:'170px',font:'600 '+(ph?60:68)+'px/'+(ph?58:64)+'px Inter'});
  var hB=Math.min(AH*0.62,AW*1.2), hBot=170+h2.offsetHeight, PBt={rx:PB.rx,ry:PB.ry,rz:PB.rz,tw:0,tb:0,dy:0,fov:PB.fov,cx:c+20,cy:hBot+60+hB/2,h:hB};
- var bt=PBt.cy-hB/2, CK=ph?1.35:1.15;
- var cpos=[[ph?40:c-420,bt+0.06*hB],[ph?16:c-470,bt+0.27*hB],[ph?60:c-400,bt+0.35*hB],[ph?0:c+170,bt+0.78*hB],[ph?0:c+120,bt+0.87*hB]];
- chips.forEach(function(e,i){var x=cpos[i][0],y=cpos[i][1],w=e.offsetWidth*CK;if(ph)x=i<3?16:AW-16-w;st(e,{zIndex:'2'});st(e,{left:x+'px',top:y+'px'});e._dx=c-(x+e.offsetWidth/2);e._dy=AH*0.55-(y+30)});
+ var bt=PBt.cy-hB/2, CK=ph?1.25:1.15;
+ var cpos=[[ph?40:c-420,bt+(ph?0.02:0.06)*hB],[ph?16:c-470,bt+(ph?0.2:0.27)*hB],[ph?60:c-400,bt+(ph?0.34:0.35)*hB],[ph?0:c+170,bt+(ph?0.76:0.78)*hB],[ph?0:c+120,bt+(ph?0.9:0.87)*hB]];
+ chips.forEach(function(e,i){var x=cpos[i][0],y=cpos[i][1],w=e.offsetWidth*CK;if(ph)x=i<3?28:AW-28-w;st(e,{zIndex:'2'});st(e,{left:x+'px',top:y+'px'});e._dx=c-(x+e.offsetWidth/2);e._dy=AH*0.55-(y+30)});
  // block 3: headings, still phone, screens carousel
  b3s.forEach(function(e){st(e,{left:'40px',width:(AW-80)+'px',top:'170px',font:'600 '+(ph?56:64)+'px/'+(ph?54:60)+'px Inter'})});
  var hh=0;b3s.forEach(function(e){hh=Math.max(hh,e.offsetHeight)});
@@ -247,7 +239,7 @@ function track(K,p){for(var i=0;i<K.length-1;i++){var a=K[i],b=K[i+1];if(p<=b[0]
 
 /* phone poses: rotations (deg), field of view, and where it sits on the storyboard (centre x/y and height, px) */
 var PA={rx:23,ry:1.5,rz:0,tw:0,tb:0,dy:0,fov:50,cx:960.8,cy:966,h:680}, PA2={rx:23,ry:1.5,rz:0,tw:0,tb:0,dy:0,fov:50,cx:960.8,cy:590,h:680},
-    PB={rx:-35,ry:25,rz:-26,tw:0,tb:0,fov:62,cx:850,cy:860,h:1180,dy:250}, PC={rx:0,ry:0,rz:0,tw:0,tb:0,dy:0,fov:20,cx:960,cy:677.5,h:797};
+    PB={rx:-35,ry:25,rz:-26,tw:0,tb:0,fov:62,cx:780,cy:860,h:1180,dy:250}, PC={rx:0,ry:0,rz:0,tw:0,tb:0,dy:0,fov:20,cx:960,cy:677.5,h:797};
 var PK=[[0,PA],[0.02,PA],[0.11,PA2],[0.17,PB],[0.31,PB],[0.34,PC],[1,PC]];
 function poseAt(p){var PK=[[0,L.PA],[0.02,L.PA],[0.11,L.PA2],[0.17,L.PB],[0.31,L.PB],[0.34,L.PC],[1,L.PC]];for(var i=0;i<PK.length-1;i++){var a=PK[i],b=PK[i+1];if(p<=b[0]){var t=ease(seg(p,a[0],b[0])),o={};for(var k in a[1])o[k]=lerp(a[1][k],b[1][k],t);return o}}return L.PC}
 /* circles: hero → rise (frame 2) → gone up (frame 3) */
