@@ -94,7 +94,7 @@
 #rumiM{display:block;overflow:clip}
 }
 #rumiM img{display:block;max-width:none}
-#rumiM .mh{position:relative;min-height:100svh;display:flex;flex-direction:column;padding:16px 0 40px;background:radial-gradient(130% 70% at 50% 34%,#fff 30%,#F2FAFF 62%,#CDEBFF 100%)}
+#rumiM .mh{position:relative;min-height:100svh;display:flex;flex-direction:column;padding:16px 0 40px;background:linear-gradient(180deg,#fff 0%,#F4FBFF 40%,#D8F0FF 100%)}
 #rumiM .mtop{display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:44px}
 #rumiM .mlogo{width:88px;height:auto}
 #rumiM .mpill{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:20px;corner-shape:superellipse(1.4);background:var(--g);color:#fff;font:600 15px/20px Inter;text-decoration:none}
@@ -110,7 +110,7 @@
 #rumiM .mtrack img{width:150px;height:150px;flex:none}
 #rumiM .mtrack img:nth-child(even){margin-top:36px}
 @keyframes rmq{to{transform:translateX(-50%)}}
-#rumiM .m2{padding:56px 0 48px;background:radial-gradient(120% 60% at 50% 45%,#D3EEFF 30%,#fff 100%);text-align:center}
+#rumiM .m2{padding:56px 0 48px;background:linear-gradient(180deg,#D8F0FF 0%,#E8F6FF 55%,#fff 100%);text-align:center}
 #rumiM h2{font:600 32px/30px Inter;letter-spacing:-.05em;color:var(--g);padding:0 20px;text-wrap:balance}
 #rumiM h2 span{color:#98B0C9}
 #rumiM .mtilt{width:86%;height:auto;margin:24px auto 0}
@@ -120,7 +120,7 @@
 #rumiM .mchip{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 22px 0 18px;border-radius:27px;font-size:19px!important;transform:rotate(var(--r,0deg));background:var(--g);color:#fff;font:500 16px/20px Inter;white-space:nowrap}
 #rumiM .mchip i{width:10px;height:10px;border-radius:50%;background:#3DD68C}
 #rumiM .mchip.y i{background:#FFC24D}
-#rumiM .m3{height:330svh;background:radial-gradient(120% 30% at 50% 0,rgba(215,239,254,.75),rgba(215,239,254,0)),#fff;text-align:center}
+#rumiM .m3{height:330svh;background:#fff;text-align:center}
 #rumiM .m3s{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;padding:48px 0 28px;overflow:hidden}
 #rumiM .m3h{position:relative;width:100%;height:96px;flex:none}
 #rumiM .m3h h2{position:absolute!important;left:0;right:0;top:0;opacity:0;will-change:opacity,transform}
