@@ -261,6 +261,11 @@
     <img class="abs logo" alt="руми" data-rumi="rumi-snap.webp" data-go="top" role="link" tabindex="0" aria-label="Наверх">
 </div></div>
 </div>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=115262037','ym');
+ym(115262037,'init',{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115262037" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<!-- /Yandex.Metrika counter -->
 <script>window.RUMI_BASE='https://cdn.jsdelivr.net/gh/plotnikovaanastasia943-collab/rumi-landing@9f6fbc175dd8f641b8ce3b23bea49847d08f8e0b/assets/';</script>
 <script>
 (function(){
@@ -478,7 +483,7 @@ frame(); frame2(); window.RUMI4_DBG=function(){return [!!P3,P,PE]};
 (function(){var R=document.getElementById('rumi4');if(!R)return;
  function unlock(){var d=document.documentElement,bd=document.body;[d,bd].forEach(function(el){[].slice.call(el.classList).forEach(function(c){if(/popup|scroll-?lock|locked|t-body_/i.test(c))el.classList.remove(c)});var t=parseInt(el.style.top)||0;if(el.style.position==='fixed'){el.style.position='';el.style.top='';el.style.width='';if(t)scrollTo(0,-t)}el.style.overflow='';el.style.height=''});
   [].forEach.call(document.querySelectorAll('.t-form-success-popup,.t-popup_show'),function(p){p.classList.remove('t-popup_show');p.style.display='none'})}
- function bind(f,show){var busy=false;function done(){busy=false;show();var n=0,iv=setInterval(function(){unlock();if(++n>40)clearInterval(iv)},100)}
+ function bind(f,show){var busy=false;function done(){busy=false;show();try{if(window.ym)ym(115262037,'reachGoal','zayavka')}catch(_){}var n=0,iv=setInterval(function(){unlock();if(++n>40)clearInterval(iv)},100)}
  f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;var em=f.querySelector('input[type=email]').value.trim();if(!em)return;busy=true;
   var tf=[].filter.call(document.querySelectorAll('form'),function(x){return !R.contains(x)&&x.querySelector('input[type=email],input[name=Email],input[name=email]')})[0];
   if(!tf){done();return}
