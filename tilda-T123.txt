@@ -307,7 +307,7 @@ function frame2(){
  need=2*Math.hypot(vw/2+40, Math.max(cy,AH-cy)+(vh-AH)/2+40)/0.97;
  var D=Math.max(L.dmin,need), x0=L.ball[0],y0=L.ball[1],d0=L.ball[2], x1=cx-D/2,y1=cy-D/2;
  ballEl.style.left=lerp(x0,x1,g)+'px';ballEl.style.top=lerp(y0,y1,g)+'px';ballEl.style.width=ballEl.style.height=lerp(d0,D,g)+'px';
- var up=ease(seg(q,0.30,0.80))*(L.up+Math.max(0,(vh-AH)/2)); f4.forEach(function(e){e.style.opacity=1;e.style.transform='translateY('+(-up)+'px)'});
+ var up=ease(seg(q,0.30,0.80))*(L.up+Math.max(0,(vh-AH)/2)); f4.forEach(function(e){e.style.opacity=1;e.style.transform='translateY('+(-up)+'px)'}); var cd4=R.querySelector('.card'); if(cd4) cd4.style.opacity=(1-ease(seg(q,0.30,0.70))).toFixed(3);
  // the ball is a still photo until the scroll starts, then the film plays in a loop (forward, then back: no jump)
  if(q>0.03&&!bvOn){bvOn=true;try{bv.currentTime=0;var pr=bv.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}
  else if(q<=0.005&&bvOn){bvOn=false;bv.pause();try{bv.currentTime=0}catch(e){}}
