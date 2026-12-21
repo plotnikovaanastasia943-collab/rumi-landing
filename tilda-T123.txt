@@ -62,7 +62,8 @@
 #rumi4 .form{left:586px;top:673px;width:748px;height:80px;display:flex;gap:8px}
 #rumi4 .form input{width:480px;height:80px;border:0;border-radius:40px;corner-shape:superellipse(1.4);padding:0 32px;font:400 26px Inter;color:var(--g);background:#fff;outline:none}
 #rumi4 .form button{width:260px;height:80px;border:0;border-radius:40px;corner-shape:superellipse(1.4);background:var(--g);color:#fff;font:500 26px Inter;cursor:pointer}
-#rumi4 .sent{display:none;align-items:center;justify-content:center;background:#fff;color:var(--g);border-radius:40px;corner-shape:superellipse(1.4);font:600 40px/44px Inter;letter-spacing:-.03em}
+#rumi4 .sent{display:none;align-items:center;justify-content:center;text-align:center;background:none;color:#fff;font:600 40px/48px Inter;letter-spacing:-.03em}
+.t-form-success-popup,.t-form-success-popup__wrapper,.t-popup_show.t-form-success-popup{display:none!important}
 #rumi4.isSent .sent{display:flex}#rumi4.isSent #r4form,#rumi4.isSent .agree{visibility:hidden}
 #rumi4 .bimg{display:block}
 #rumi4 .agree{left:586px;top:777px;width:748px;display:flex;justify-content:flex-start;align-items:center;gap:12px;font:400 20px/24px Inter;color:rgba(255,255,255,.85);cursor:pointer}
@@ -130,7 +131,7 @@
     <p class="abs s4" data-f4>Оставьте почту, и мы напишем, когда откроем подбор</p>
     <label class="abs agree" data-f4><input type="checkbox" form="r4form" required aria-label="Согласие на обработку персональных данных"><span>Даю <a href="#" onclick="return false">согласие на обработку перс. данных</a></span></label>
     <form class="abs form" id="r4form" data-f4 onsubmit="return false"><input type="email" placeholder="Ваша почта" aria-label="Ваша почта"><button type="submit">Записаться</button></form>
-    <div class="abs sent" id="r4sent" data-f4 role="status">Вы в списке</div>
+    <div class="abs sent" id="r4sent" data-f4 role="status">Ура, вы с нами! Скоро напишем</div>
     <img class="abs bimg" data-f4 alt="" data-rumi="b4l.webp" style="left:94px;top:271px;width:269px;height:269px">
     <img class="abs bimg" data-f4 alt="" data-rumi="b4r.webp" style="left:1570px;top:311px;width:211px;height:211px">
     <div class="abs ball" id="r4ball" style="left:261px;top:506px;width:205px;height:205px"><video id="r4bv" muted playsinline loop preload="auto"></video><i class="bshade" id="r4bshade"></i></div>
