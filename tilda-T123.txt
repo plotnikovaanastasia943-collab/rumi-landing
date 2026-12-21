@@ -91,7 +91,7 @@
 #rumiM{display:none}
 @media (max-width:599px){
 #rumi4 .scene,#rumi4 .scene2,#rumi4 .fbar,#rumi4 .hint{display:none!important}
-#rumiM{display:block;overflow:hidden}
+#rumiM{display:block;overflow:clip}
 }
 #rumiM img{display:block;max-width:none}
 #rumiM .mh{position:relative;min-height:100svh;display:flex;flex-direction:column;padding:16px 0 40px;background:radial-gradient(130% 70% at 50% 34%,#fff 30%,#F2FAFF 62%,#CDEBFF 100%)}
@@ -114,20 +114,28 @@
 #rumiM h2{font:600 32px/30px Inter;letter-spacing:-.05em;color:var(--g);padding:0 20px;text-wrap:balance}
 #rumiM h2 span{color:#98B0C9}
 #rumiM .mtilt{width:86%;height:auto;margin:24px auto 0}
-#rumiM .mchips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 8px;padding:24px 16px 0}
-#rumiM .mchip{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 14px;border-radius:22px;background:var(--g);color:#fff;font:500 16px/20px Inter;white-space:nowrap}
-#rumiM .mchip i{width:8px;height:8px;border-radius:50%;background:#3DD68C}
+#rumiM .m2{padding:72px 0 80px}
+#rumiM .mchips{display:flex;flex-direction:column;align-items:center;gap:14px;padding:40px 16px 0}
+#rumiM .mchip:nth-child(1){--r:-4deg;margin-right:72px}#rumiM .mchip:nth-child(2){--r:3deg;margin-left:56px}#rumiM .mchip:nth-child(3){--r:-2deg;margin-right:96px}#rumiM .mchip:nth-child(4){--r:5deg;margin-left:88px}#rumiM .mchip:nth-child(5){--r:-3deg;margin-right:40px}
+#rumiM .mchip{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 22px 0 18px;border-radius:27px;font-size:19px!important;transform:rotate(var(--r,0deg));background:var(--g);color:#fff;font:500 16px/20px Inter;white-space:nowrap}
+#rumiM .mchip i{width:10px;height:10px;border-radius:50%;background:#3DD68C}
 #rumiM .mchip.y i{background:#FFC24D}
-#rumiM .m3{padding:64px 0 24px;background:radial-gradient(120% 30% at 50% 0,rgba(215,239,254,.75),rgba(215,239,254,0)),#fff;text-align:center}
-#rumiM .mstep+.mstep{margin-top:72px}
+#rumiM .m3{height:330svh;background:radial-gradient(120% 30% at 50% 0,rgba(215,239,254,.75),rgba(215,239,254,0)),#fff;text-align:center}
+#rumiM .m3s{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;padding:48px 0 28px;overflow:hidden}
+#rumiM .m3h{position:relative;width:100%;height:96px;flex:none}
+#rumiM .m3h h2{position:absolute!important;left:0;right:0;top:0;opacity:0;will-change:opacity,transform}
+#rumiM .m3v{position:relative;flex:1;min-height:0;width:100%;margin-top:24px;overflow:hidden}
+#rumiM .m3t{position:absolute;inset:0;display:flex;will-change:transform}
+#rumiM .m3t>div{flex:none;width:100%;height:100%;display:flex;justify-content:center}
+#rumiM .m3t img{height:100%;width:auto;max-width:78%;object-fit:contain;object-position:top}
+#rumiM .m3d{display:flex;gap:8px;margin-top:20px}#rumiM .m3d i{width:8px;height:8px;border-radius:50%;background:#C9DCEB;transition:background .3s,width .3s}#rumiM .m3d i.on{width:24px;border-radius:4px;background:var(--g)}
 #rumiM .m3 h2{font-size:28px;line-height:28px}
-#rumiM .mscr{width:64%;height:auto;margin:28px auto 0}
 #rumiM .m4{padding:48px 12px 12px;background:#fff}
 #rumiM .mcard{position:relative;border-radius:40px;corner-shape:squircle;background:var(--blue);padding:24px 20px 32px;color:#fff;text-align:center}
 #rumiM .mballs{display:flex;justify-content:space-between;align-items:flex-start;height:120px}
 #rumiM .mballs img:first-child{width:120px;height:120px}
 #rumiM .mballs img:last-child{width:88px;height:88px;margin-top:20px}
-#rumiM .mcard h2{color:#fff;padding:0;margin-top:24px}
+#rumiM .mcard{padding-top:40px}#rumiM .mcard h2{color:#fff;padding:0}
 #rumiM .mcard h2 span{color:rgba(255,255,255,.6)}
 #rumiM .ms4{margin-top:16px;font:400 17px/24px Inter;color:rgba(255,255,255,.85);text-wrap:balance}
 #rumiM form{margin-top:28px;display:flex;flex-direction:column;gap:10px}
@@ -152,7 +160,7 @@
 #rumiM .msoc svg{display:block;width:44px;height:44px}
 #rumiM [data-rv]{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 #rumiM [data-rv].in{opacity:1;transform:none}
-#rumiM .mchip[data-rv]{transform:translateY(16px) scale(.9)}#rumiM .mchip[data-rv].in{transform:none}
+#rumiM .mchip[data-rv]{transform:translateY(24px) rotate(0deg) scale(.85)}#rumiM .mchip[data-rv].in{transform:rotate(var(--r,0deg))}
 @media (prefers-reduced-motion:reduce){#rumiM .mtrack{animation:none}#rumiM [data-rv]{opacity:1;transform:none;transition:none}}
 </style>
 <div id="rumi4">
@@ -219,19 +227,17 @@
   </header>
   <section class="m2">
    <h2 data-rv>Сразу видно, <span>что у вас общего в быту</span></h2>
-   <img class="mtilt" data-rv alt="Анкета в приложении руми" data-rm="m-tilt.webp">
    <div class="mchips">
     <span class="mchip" data-rv><i></i>Дома тихо</span><span class="mchip" data-rv><i></i>Уборка раз в неделю</span><span class="mchip" data-rv><i></i>Гости редко</span><span class="mchip y" data-rv><i></i>Днём дома</span><span class="mchip y" data-rv><i></i>Отбой после полуночи</span>
    </div>
   </section>
-  <section class="m3">
-   <div class="mstep"><h2 data-rv>Выбирайте по быту, <span>чтобы спорить не о посуде, а о сериалах</span></h2><img class="mscr" data-rv alt="Лента людей" data-rm="m-lenta.webp"></div>
-   <div class="mstep"><h2 data-rv>Познакомьтесь вживую, <span>подберём время и место</span></h2><img class="mscr" data-rv alt="Встреча" data-rm="m-vstrecha.webp"></div>
-   <div class="mstep"><h2 data-rv>Договоритесь на берегу, <span>а мы сохраним ваши правила</span></h2><img class="mscr" data-rv alt="Дом и правила" data-rm="m-dom.webp"></div>
-  </section>
+  <section class="m3"><div class="m3s">
+   <div class="m3h"><h2>Выбирайте по быту, <span>чтобы спорить не о посуде, а о сериалах</span></h2><h2>Познакомьтесь вживую, <span>подберём время и место</span></h2><h2>Договоритесь на берегу, <span>а мы сохраним ваши правила</span></h2></div>
+   <div class="m3v"><div class="m3t"><div><img alt="Лента людей" data-rm="m-lenta.webp"></div><div><img alt="Встреча" data-rm="m-vstrecha.webp"></div><div><img alt="Дом и правила" data-rm="m-dom.webp"></div></div></div>
+   <div class="m3d"><i></i><i></i><i></i></div>
+  </div></section>
   <section class="m4" id="zapisM">
    <div class="mcard" data-rv>
-    <div class="mballs"><img alt="" data-rm="b4l.webp"><img alt="" data-rm="b4r.webp"></div>
     <h2>Обрети не просто соседей, <span>а настоящих друзей</span></h2>
     <p class="ms4">Оставьте почту, и мы напишем, когда откроем подбор</p>
     <form id="r4formM" onsubmit="return false"><input type="email" placeholder="Ваша почта" aria-label="Ваша почта" required><button type="submit">Записаться</button></form>
@@ -255,7 +261,7 @@
     <img class="abs logo" alt="руми" data-rumi="rumi-snap.webp" data-go="top" role="link" tabindex="0" aria-label="Наверх">
 </div></div>
 </div>
-<script>window.RUMI_BASE='https://cdn.jsdelivr.net/gh/plotnikovaanastasia943-collab/rumi-landing@8ceea48b9ab83d420d8d65cfd6204cadf7dc78e5/assets/';</script>
+<script>window.RUMI_BASE='https://cdn.jsdelivr.net/gh/plotnikovaanastasia943-collab/rumi-landing@9f6fbc175dd8f641b8ce3b23bea49847d08f8e0b/assets/';</script>
 <script>
 (function(){
 var R=document.getElementById('rumi4');
@@ -282,7 +288,14 @@ if(MQ.matches){(function(){
  function ff(){var r=ft.getBoundingClientRect(), h=innerHeight, q=cl((h-r.top)/r.height), g=cl((q-0.35)/0.6); g=g<.5?4*g*g*g:1-Math.pow(-2*g+2,3)/2;
   vb.style.clipPath='circle('+(22+(80-22)*g).toFixed(2)+'% at 50% '+(42+8*g).toFixed(2)+'%)'; sh.style.opacity=(0.45*g).toFixed(3); fin.style.opacity=cl((g-0.75)/0.25).toFixed(3);
   if(q>0.2&&!von){von=true;if(!v.src)v.src=BASE+'ball.mp4';var p=v.play();if(p&&p.catch)p.catch(function(){})} else if(q<0.05&&von){von=false;v.pause()}}
- var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;ff()})}},{passive:true});addEventListener('resize',ff);ff();
+ var s3=M.querySelector('.m3'), t3=M.querySelector('.m3t'), h3=[].slice.call(M.querySelectorAll('.m3h h2')), d3=[].slice.call(M.querySelectorAll('.m3d i'));
+ function ez(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+ function f3(){var r=s3.getBoundingClientRect(), p=cl(-r.top/(r.height-innerHeight)), k=ez(cl((p-0.18)/0.2))+ez(cl((p-0.58)/0.2));
+  t3.style.transform='translateX('+(-k*100).toFixed(3)+'%)';
+  h3.forEach(function(h,i){var d=k-i, o=cl(1-Math.abs(d)*2.2);h.style.opacity=o.toFixed(3);h.style.transform='translateY('+(-d*36).toFixed(1)+'px)'});
+  var n=Math.round(k);d3.forEach(function(d,i){d.classList.toggle('on',i===n)})}
+ function all(){ff();f3()}
+ var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;all()})}},{passive:true});addEventListener('resize',all);all();
 })();return}
 R.querySelectorAll('[data-rumi]').forEach(function(el){el.src=BASE+el.getAttribute('data-rumi')});
 var circs=[].slice.call(R.querySelectorAll('.circ'));
