@@ -147,7 +147,7 @@
     <img class="abs logo" alt="руми" data-rumi="rumi-snap.webp" data-go="top" role="link" tabindex="0" aria-label="Наверх">
 </div></div>
 </div>
-<script>window.RUMI_BASE='https://cdn.jsdelivr.net/gh/plotnikovaanastasia943-collab/rumi-landing@8eab2ab3c0ffffaa6bb0612a69944eeaa3289f86/assets/';</script>
+<script>window.RUMI_BASE='https://cdn.jsdelivr.net/gh/plotnikovaanastasia943-collab/rumi-landing@90ac4c934131fdddea96beae886e13698dc4c76f/assets/';</script>
 <script>
 (function(){
 var R=document.getElementById('rumi4');
@@ -160,7 +160,7 @@ var bvOn=false;
 
 /* ---------- the phone: a real 3D model (three.js), the screen is the crisp app screen ---------- */
 var IT0=0;setTimeout(function(){if(!IT0){IT0=performance.now();(function il(){frame();if(performance.now()-IT0<1600)requestAnimationFrame(il)})()}},3000);var lowRes=false, P3=null, cv3=document.getElementById('r4p3'), lastKey='', needR=true;
-import(new URL(BASE+'phone3d.js?v=13',document.baseURI).href).then(function(m){P3=m.createPhone(cv3,BASE+'ph-lenta.webp',{fov:50,onload:function(){sizeP3();needR=true;IT0=performance.now();(function il(){frame();if(performance.now()-IT0<1600)requestAnimationFrame(il);else{needR=true;frame()}})()}});sizeP3();frame()});
+import(new URL(BASE+'phone3d.js?v=14',document.baseURI).href).then(function(m){P3=m.createPhone(cv3,BASE+'ph-lenta.webp',{fov:50,onload:function(){sizeP3();needR=true;IT0=performance.now();(function il(){frame();if(performance.now()-IT0<1600)requestAnimationFrame(il);else{needR=true;frame()}})()}});sizeP3();frame()});
 function sizeP3(){if(!P3)return;var E=Math.ceil(Math.max(0,(stage.clientHeight/S1-AH)/2)+SH);cv3.style.top=(-E)+'px';cv3.style.width=AW+'px';cv3.style.height=(AH+2*E)+'px';P3.art(AW,AH);P3.ext(E);var k=Math.min(2,(window.devicePixelRatio||1))*S1, w=Math.round(Math.min(3600,AW*k)), h=Math.round(w*(AH+2*E)/AW);P3.size(w,h);needR=true}
 var art=R.querySelector('.art'), stage=R.querySelector('.stage'), scene=R.querySelector('.scene');
 var art2=document.getElementById('r4art2'), stage2=R.querySelector('.stage2'), scene2=R.querySelector('.scene2');
