@@ -182,8 +182,8 @@
     <div class="abs chip" data-chip data-x="400" data-y="470" data-r="-8"><i></i>Дома тихо</div>
     <div class="abs chip" data-chip data-x="250" data-y="640" data-r="4"><i></i>Уборка раз в неделю</div>
     <div class="abs chip" data-chip data-x="370" data-y="800" data-r="-6"><i></i>Гости редко</div>
-    <div class="abs chip y" data-chip data-x="1340" data-y="560" data-r="7"><i></i>Днём дома</div>
-    <div class="abs chip y" data-chip data-x="1320" data-y="730" data-r="-4"><i></i>Отбой после полуночи</div>
+    <div class="abs chip y" data-chip data-x="1400" data-y="560" data-r="7"><i></i>Днём дома</div>
+    <div class="abs chip y" data-chip data-x="1380" data-y="730" data-r="-4"><i></i>Отбой после полуночи</div>
     <canvas class="abs" id="r4p3" style="left:0;top:0;width:1920px;height:1080px;display:block;pointer-events:none"></canvas>
 
     <div class="abs circ" data-c="0" style="left:180px;top:880px"></div>
@@ -404,7 +404,7 @@ function track(K,p){for(var i=0;i<K.length-1;i++){var a=K[i],b=K[i+1];if(p<=b[0]
 
 /* phone poses: rotations (deg), field of view, and where it sits on the storyboard (centre x/y and height, px) */
 var PA={rx:23,ry:1.5,rz:0,tw:0,tb:0,dy:0,dx:0,fov:50,cx:960.8,cy:966,h:680}, PA2={rx:23,ry:1.5,rz:0,tw:0,tb:0,dy:0,dx:0,fov:50,cx:960.8,cy:590,h:680},
-    PB={rx:-35,ry:25,rz:-15,tw:15,tb:0,fov:56,cx:530,cy:860,h:1300,dy:260,dx:-80}, PC={rx:0,ry:0,rz:0,tw:0,tb:0,dy:0,dx:0,fov:20,cx:960,cy:677.5,h:797};
+    PB={rx:-35,ry:25,rz:-15,tw:15,tb:0,fov:56,cx:530,cy:860,h:1050,dy:20,dx:300}, PC={rx:0,ry:0,rz:0,tw:0,tb:0,dy:0,dx:0,fov:20,cx:960,cy:677.5,h:797};
 try{var _q=new URLSearchParams(location.search).get('pb');if(_q)Object.assign(PB,JSON.parse(_q))}catch(e){}
 var PK=[[0,PA],[0.02,PA],[0.11,PA2],[0.17,PB],[0.31,PB],[0.34,PC],[1,PC]];
 function poseAt(p){var PK=[[0,L.PA],[0.02,L.PA],[0.11,L.PA2],[0.17,L.PB],[0.31,L.PB],[0.34,L.PC],[1,L.PC]];for(var i=0;i<PK.length-1;i++){var a=PK[i],b=PK[i+1];if(p<=b[0]){var t=ease(seg(p,a[0],b[0])),o={};for(var k in a[1])o[k]=lerp(a[1][k],b[1][k],t);return o}}return L.PC}
