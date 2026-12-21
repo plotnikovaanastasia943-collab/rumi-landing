@@ -162,7 +162,7 @@ var bvOn=false;
 
 /* ---------- the phone: a real 3D model (three.js), the screen is the crisp app screen ---------- */
 var IT0=0, lowRes=false, P3=null, cv3=document.getElementById('r4p3'), lastKey='', needR=true;
-import(new URL(BASE+'phone3d.js?v=11',document.baseURI).href).then(function(m){P3=m.createPhone(cv3,BASE+'ph-lenta.webp',{fov:50,onload:function(){sizeP3();needR=true;IT0=performance.now();(function il(){frame();if(performance.now()-IT0<1700)requestAnimationFrame(il);else{needR=true;frame()}})()}});sizeP3();frame()});
+import(new URL(BASE+'phone3d.js?v=11',document.baseURI).href).then(function(m){P3=m.createPhone(cv3,BASE+'ph-lenta.webp',{fov:50,onload:function(){sizeP3();needR=true;IT0=performance.now();(function il(){frame();if(performance.now()-IT0<800)requestAnimationFrame(il);else{needR=true;frame()}})()}});sizeP3();frame()});
 function sizeP3(){if(!P3)return;var E=Math.ceil(Math.max(0,(stage.clientHeight/S1-AH)/2)+SH);cv3.style.top=(-E)+'px';cv3.style.width=AW+'px';cv3.style.height=(AH+2*E)+'px';P3.art(AW,AH);P3.ext(E);var k=Math.min(2,(window.devicePixelRatio||1))*S1, w=Math.round(Math.min(3600,AW*k)), h=Math.round(w*(AH+2*E)/AW);P3.size(w,h);needR=true}
 var art=R.querySelector('.art'), stage=R.querySelector('.stage'), scene=R.querySelector('.scene');
 var art2=document.getElementById('r4art2'), stage2=R.querySelector('.stage2'), scene2=R.querySelector('.scene2');
@@ -281,7 +281,7 @@ function frame(){
   e.style.transform='translate('+(x-q[0][0])+'px,'+(y-q[0][1])+'px)';e.style.opacity=1;});
  bgH.style.opacity=1-seg(p,0.02,0.12); bgF.style.opacity=seg(p,0.02,0.12)*(1-seg(p,0.17,0.20)); bg2.style.opacity=seg(p,0.15,0.20); bg3.style.opacity=seg(p,0.34,0.39);
 
- if(P3&&p<0.355){var q=poseAt(p),it=IT0?cl((performance.now()-IT0)/1600):0,io=1-Math.pow(1-it,3);q.cy+=300*(1-io);cv3.style.opacity=Math.min(1,it*2.2);var key=[q.rx,q.ry,q.rz,q.tw,q.tb,q.fov,q.cx,q.cy,q.h,q.dy].map(function(v){return v.toFixed(2)}).join();if(key!==lastKey||needR){lastKey=key;needR=false;P3.fov(q.fov);P3.setPose(q);P3.render();}}
+ if(P3&&p<0.355){var q=poseAt(p),it=IT0?cl((performance.now()-IT0)/750):0,io=1-Math.pow(1-it,3);cv3.style.transform=it<1?'translateY('+(220*(1-io)).toFixed(1)+'px)':'';cv3.style.opacity=Math.min(1,it*2.5);var key=[q.rx,q.ry,q.rz,q.tw,q.tb,q.fov,q.cx,q.cy,q.h,q.dy].map(function(v){return v.toFixed(2)}).join();if(key!==lastKey||needR){lastKey=key;needR=false;P3.fov(q.fov);P3.setPose(q);P3.render();}}
  // block 2 heading: shows up behind the phone, then settles at the top
  var hin=ease(seg(p,0.14,0.17)), hup=ease(seg(p,0.17,0.20)), hout=ease(seg(p,0.31,0.34));
  h2.style.opacity=hin*(1-hout); h2.style.transform='translateY('+(124*(1-hup)-60*hout)+'px)';
