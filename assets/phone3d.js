@@ -5,7 +5,7 @@ export function createPhone(canvas,screenURL,opt){
  const R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,premultipliedAlpha:true,preserveDrawingBuffer:!!opt.keep});
  R.setClearColor(0,0);R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.NoToneMapping;
  const scene=new THREE.Scene();
- let EX=0,AW=1920,AH=1080;const cam=new THREE.PerspectiveCamera(opt.fov||30,1920/1080,1,5000);cam.position.set(0,0,1000);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+ let EX=0,AW=1920,AH=1080,FB=opt.fov||30;const cam=new THREE.PerspectiveCamera(opt.fov||30,1920/1080,1,5000);cam.position.set(0,0,1000);cam.updateProjectionMatrix();cam.updateMatrixWorld();
  // environment: soft studio made of a few big light panels
  const pm=new THREE.PMREMGenerator(R);const env=new THREE.Scene();
  env.background=new THREE.Color(0x9aa4ad);
@@ -49,10 +49,11 @@ export function createPhone(canvas,screenURL,opt){
   if(P.dy){const fh=2*Math.tan(cam.fov*Math.PI/360)*(cam.position.z-g.position.z);g.position.y-=P.dy/((AH+2*EX)/fh)}
   const dd=cam.position.z-g.position.z;cam.near=Math.max(1,dd-120);cam.far=dd+120;cam.updateProjectionMatrix();
  }
- function ext(e){EX=e;cam.aspect=AW/(AH+2*EX);cam.updateProjectionMatrix()}
- function art(w,h){AW=w;AH=h;cam.aspect=AW/(AH+2*EX);cam.updateProjectionMatrix()}
+ function ext(e){EX=e;cam.aspect=AW/(AH+2*EX);fx()}
+ function fx(){cam.fov=2*Math.atan(Math.tan(FB*Math.PI/360)*(AH+2*EX)/AH)*180/Math.PI;cam.updateProjectionMatrix()}
+ function art(w,h){AW=w;AH=h;cam.aspect=AW/(AH+2*EX);fx()}
  function size(wpx,hpx){R.setPixelRatio(1);R.setSize(wpx,hpx,false)}
- function fov(f){cam.fov=f;cam.updateProjectionMatrix()}
+ function fov(f){FB=f;fx()}
  function render(){R.render(scene,cam)}
  return {ext,art,setPose,render,size,proj,g,cam,R,fov};
 }
