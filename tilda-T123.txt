@@ -53,7 +53,7 @@
 #rumi4 .isl{left:905px;top:310px;width:110px;height:31px;border-radius:16px;background:#000;opacity:0;z-index:21}
 #rumi4 .phr{left:772px;top:284px;width:376px;height:787px;box-sizing:border-box;border:12px solid #0a0b0d;border-radius:56px;box-shadow:0 0 0 3px #5d6168;opacity:0;z-index:20;pointer-events:none}
 /* block 4 + footer */
-#rumi4 .scene2{position:relative;height:260vh}
+#rumi4 .scene2{position:relative;height:230vh}
 #rumi4 .stage2{position:sticky;top:0;height:100vh;overflow:hidden;background:#fff}
 #rumi4 .card{left:65px;top:237px;width:1790px;height:663px;border-radius:80px;corner-shape:squircle;background:var(--blue)}
 #rumi4 .h4{top:350px;font-size:84px;line-height:78px;letter-spacing:-.055em;color:#fff}
@@ -301,20 +301,20 @@ function frame(){
 var f4=[].slice.call(R.querySelectorAll('[data-f4]')), flogo=document.getElementById('r4flogo'), flinks=document.getElementById('r4flinks');
 function frame2(){
  var tot=scene2.offsetHeight-stage2.clientHeight, q=cl(-scene2.getBoundingClientRect().top/tot);
- var g=ease(seg(q,0.30,0.85));
+ var g=ease(seg(q,0.12,0.82));
  // final size: big enough to cover the visible part of the artboard (and her storyboard's 2424 px at least)
  var vw=stage2.clientWidth/S2, vh=stage2.clientHeight/S2, cx=L.bc[0], cy=L.bc[1];
  var need=2*Math.hypot(Math.max(cx,vw/2+960-cx+ (vw-1920)/2), Math.max(cy+ (vh-1080)/2, 1080-cy+(vh-1080)/2))+40;
  need=2*Math.hypot(vw/2+40, Math.max(cy,AH-cy)+(vh-AH)/2+40)/0.97;
  var D=Math.max(L.dmin,need), x0=L.ball[0],y0=L.ball[1],d0=L.ball[2], x1=cx-D/2,y1=cy-D/2;
  ballEl.style.left=lerp(x0,x1,g)+'px';ballEl.style.top=lerp(y0,y1,g)+'px';ballEl.style.width=ballEl.style.height=lerp(d0,D,g)+'px';
- var up=ease(seg(q,0.30,0.80))*(L.up+Math.max(0,(vh-AH)/2)); var op4=(1-ease(seg(q,0.30,0.52))).toFixed(3); f4.forEach(function(e){e.style.opacity=op4;e.style.transform='translateY('+(-up)+'px)'});
+ var up=ease(seg(q,0.12,0.76))*(L.up+Math.max(0,(vh-AH)/2)); var op4=(1-ease(seg(q,0.12,0.40))).toFixed(3); f4.forEach(function(e){e.style.opacity=op4;e.style.transform='translateY('+(-up)+'px)'});
  // the ball is a still photo until the scroll starts, then the film plays in a loop (forward, then back: no jump)
  if(q>0.03&&!bvOn){bvOn=true;try{bv.currentTime=0;var pr=bv.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}
  else if(q<=0.005&&bvOn){bvOn=false;bv.pause();try{bv.currentTime=0}catch(e){}}
  document.getElementById('r4bshade').style.opacity=0.5*g; // light shade over the film once it fills the screen
- var fo=ease(seg(q,0.78,0.95)); flogo.style.opacity=fo; flinks.style.opacity=fo; var hn=document.getElementById('r4hint'); if(hn) hn.style.opacity=1-ease(seg(q,0.6,0.75));
- var bo=1-seg(q,0.50,0.68), bar=document.getElementById('r4bar'); bar.style.opacity=bo; bar.style.visibility=bo>0?'visible':'hidden';
+ var fo=ease(seg(q,0.72,0.92)); flogo.style.opacity=fo; flinks.style.opacity=fo; var hn=document.getElementById('r4hint'); if(hn) hn.style.opacity=1-ease(seg(q,0.6,0.75));
+ var bo=1-seg(q,0.40,0.58), bar=document.getElementById('r4bar'); bar.style.opacity=bo; bar.style.visibility=bo>0?'visible':'hidden';
 }
 /* navigation: menu items scroll to their stop frames, «Записаться» goes to the e-mail form */
 function absTop(el){return el.getBoundingClientRect().top+(window.scrollY||pageYOffset)}
