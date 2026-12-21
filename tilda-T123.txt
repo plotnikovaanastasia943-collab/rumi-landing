@@ -172,11 +172,11 @@
     <div class="abs bg bg2" id="r4bg2" style="opacity:0"></div>
     <div class="abs bg bg3" id="r4bg3" style="opacity:0"></div>
     <h2 class="abs h72 h2b" id="r4h2" style="opacity:0">Сразу видно,<br><span>что у вас общего в быту</span></h2>
-    <div class="abs chip" data-chip data-x="400" data-y="470" data-r="-8"><i></i>Дома тихо</div>
-    <div class="abs chip" data-chip data-x="250" data-y="640" data-r="4"><i></i>Уборка раз в неделю</div>
-    <div class="abs chip" data-chip data-x="370" data-y="800" data-r="-6"><i></i>Гости редко</div>
-    <div class="abs chip y" data-chip data-x="1400" data-y="560" data-r="7"><i></i>Днём дома</div>
-    <div class="abs chip y" data-chip data-x="1380" data-y="730" data-r="-4"><i></i>Отбой после полуночи</div>
+    <div class="abs chip" data-chip data-x="530" data-y="470" data-r="-8"><i></i>Дома тихо</div>
+    <div class="abs chip" data-chip data-x="380" data-y="640" data-r="4"><i></i>Уборка раз в неделю</div>
+    <div class="abs chip" data-chip data-x="500" data-y="800" data-r="-6"><i></i>Гости редко</div>
+    <div class="abs chip y" data-chip data-x="1250" data-y="560" data-r="7"><i></i>Днём дома</div>
+    <div class="abs chip y" data-chip data-x="1230" data-y="730" data-r="-4"><i></i>Отбой после полуночи</div>
     <canvas class="abs" id="r4p3" style="left:0;top:0;width:1920px;height:1080px;display:block;pointer-events:none"></canvas>
     <div class="abs circ" data-c="0" style="left:180px;top:880px"></div>
     <div class="abs circ" data-c="1" style="left:444px;top:782px"></div>
