@@ -172,11 +172,11 @@
     <div class="abs bg bg2" id="r4bg2" style="opacity:0"></div>
     <div class="abs bg bg3" id="r4bg3" style="opacity:0"></div>
     <h2 class="abs h72 h2b" id="r4h2" style="opacity:0">Сразу видно,<br><span>что у вас общего в быту</span></h2>
-    <div class="abs chip" data-chip data-x="440" data-y="425" data-r="10.7"><i></i>Дома тихо</div>
-    <div class="abs chip" data-chip data-x="240" data-y="645" data-r="-3"><i></i>Уборка раз в неделю</div>
-    <div class="abs chip" data-chip data-x="300" data-y="739" data-r="-9.8"><i></i>Гости редко</div>
-    <div class="abs chip y" data-chip data-x="1170" data-y="765" data-r="-6.7"><i></i>Днём дома</div>
-    <div class="abs chip y" data-chip data-x="1165" data-y="835" data-r="5.6"><i></i>Отбой после полуночи</div>
+    <div class="abs chip" data-chip data-x="400" data-y="470" data-r="-8"><i></i>Дома тихо</div>
+    <div class="abs chip" data-chip data-x="250" data-y="640" data-r="4"><i></i>Уборка раз в неделю</div>
+    <div class="abs chip" data-chip data-x="370" data-y="800" data-r="-6"><i></i>Гости редко</div>
+    <div class="abs chip y" data-chip data-x="1340" data-y="560" data-r="7"><i></i>Днём дома</div>
+    <div class="abs chip y" data-chip data-x="1320" data-y="730" data-r="-4"><i></i>Отбой после полуночи</div>
     <canvas class="abs" id="r4p3" style="left:0;top:0;width:1920px;height:1080px;display:block;pointer-events:none"></canvas>
     <div class="abs circ" data-c="0" style="left:180px;top:880px"></div>
     <div class="abs circ" data-c="1" style="left:444px;top:782px"></div>
@@ -266,7 +266,7 @@
 ym(115262037,'init',{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
 <noscript><div><img src="https://mc.yandex.ru/watch/115262037" style="position:absolute;left:-9999px" alt=""></div></noscript>
 <!-- /Yandex.Metrika counter -->
-<script>window.RUMI_BASE='https://cdn.jsdelivr.net/gh/plotnikovaanastasia943-collab/rumi-landing@9f6fbc175dd8f641b8ce3b23bea49847d08f8e0b/assets/';</script>
+<script>window.RUMI_BASE='https://cdn.jsdelivr.net/gh/plotnikovaanastasia943-collab/rumi-landing@ac287f56f27eab58be271dbe8845600842ed96cb/assets/';</script>
 <script>
 (function(){
 var R=document.getElementById('rumi4');
@@ -312,7 +312,7 @@ var bvOn=false;
 
 /* ---------- the phone: a real 3D model (three.js), the screen is the crisp app screen ---------- */
 var IT0=0;setTimeout(function(){if(!IT0){IT0=performance.now();(function il(){frame();if(performance.now()-IT0<1600)requestAnimationFrame(il)})()}},3000);var lowRes=false, P3=null, cv3=document.getElementById('r4p3'), lastKey='', needR=true;
-import(new URL(BASE+'phone3d.js?v=14',document.baseURI).href).then(function(m){P3=m.createPhone(cv3,BASE+'ph-lenta.webp',{fov:50,onload:function(){sizeP3();needR=true;IT0=performance.now();(function il(){frame();if(performance.now()-IT0<1600)requestAnimationFrame(il);else{needR=true;frame()}})()}});sizeP3();frame()});
+import(new URL(BASE+'phone3d.js?v=15',document.baseURI).href).then(function(m){P3=m.createPhone(cv3,BASE+'ph-lenta.webp',{fov:50,onload:function(){sizeP3();needR=true;IT0=performance.now();(function il(){frame();if(performance.now()-IT0<1600)requestAnimationFrame(il);else{needR=true;frame()}})()}});sizeP3();frame()});
 function sizeP3(){if(!P3)return;var E=Math.ceil(Math.max(0,(stage.clientHeight/S1-AH)/2)+SH);cv3.style.top=(-E)+'px';cv3.style.width=AW+'px';cv3.style.height=(AH+2*E)+'px';P3.art(AW,AH);P3.ext(E);var k=Math.min(2,(window.devicePixelRatio||1))*S1, w=Math.round(Math.min(3600,AW*k)), h=Math.round(w*(AH+2*E)/AW);P3.size(w,h);needR=true}
 var art=R.querySelector('.art'), stage=R.querySelector('.stage'), scene=R.querySelector('.scene');
 var art2=document.getElementById('r4art2'), stage2=R.querySelector('.stage2'), scene2=R.querySelector('.scene2');
@@ -395,8 +395,8 @@ function lerp(a,b,t){return a+(b-a)*t}
 function track(K,p){for(var i=0;i<K.length-1;i++){var a=K[i],b=K[i+1];if(p<=b[0]){var t=ease(seg(p,a[0],b[0]));return a.slice(1).map(function(v,j){return lerp(v,b[j+1],t)})}}return K[K.length-1].slice(1)}
 
 /* phone poses: rotations (deg), field of view, and where it sits on the storyboard (centre x/y and height, px) */
-var PA={rx:23,ry:1.5,rz:0,tw:0,tb:0,dy:0,fov:50,cx:960.8,cy:966,h:680}, PA2={rx:23,ry:1.5,rz:0,tw:0,tb:0,dy:0,fov:50,cx:960.8,cy:590,h:680},
-    PB={rx:-35,ry:25,rz:-15,tw:15,tb:0,fov:56,cx:310,cy:975,h:1300,dy:330}, PC={rx:0,ry:0,rz:0,tw:0,tb:0,dy:0,fov:20,cx:960,cy:677.5,h:797};
+var PA={rx:23,ry:1.5,rz:0,tw:0,tb:0,dy:0,dx:0,fov:50,cx:960.8,cy:966,h:680}, PA2={rx:23,ry:1.5,rz:0,tw:0,tb:0,dy:0,dx:0,fov:50,cx:960.8,cy:590,h:680},
+    PB={rx:-35,ry:25,rz:-15,tw:15,tb:0,fov:56,cx:530,cy:860,h:1300,dy:260,dx:-80}, PC={rx:0,ry:0,rz:0,tw:0,tb:0,dy:0,dx:0,fov:20,cx:960,cy:677.5,h:797};
 var PK=[[0,PA],[0.02,PA],[0.11,PA2],[0.17,PB],[0.31,PB],[0.34,PC],[1,PC]];
 function poseAt(p){var PK=[[0,L.PA],[0.02,L.PA],[0.11,L.PA2],[0.17,L.PB],[0.31,L.PB],[0.34,L.PC],[1,L.PC]];for(var i=0;i<PK.length-1;i++){var a=PK[i],b=PK[i+1];if(p<=b[0]){var t=ease(seg(p,a[0],b[0])),o={};for(var k in a[1])o[k]=lerp(a[1][k],b[1][k],t);return o}}return L.PC}
 /* circles: hero → rise (frame 2) → gone up (frame 3) */
