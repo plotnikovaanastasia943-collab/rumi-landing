@@ -404,7 +404,7 @@ function track(K,p){for(var i=0;i<K.length-1;i++){var a=K[i],b=K[i+1];if(p<=b[0]
 
 /* phone poses: rotations (deg), field of view, and where it sits on the storyboard (centre x/y and height, px) */
 var PA={rx:23,ry:1.5,rz:0,tw:0,tb:0,dy:0,fov:50,cx:960.8,cy:966,h:680}, PA2={rx:23,ry:1.5,rz:0,tw:0,tb:0,dy:0,fov:50,cx:960.8,cy:590,h:680},
-    PB={rx:-35,ry:25,rz:-15,tw:15,tb:0,fov:56,cx:0,cy:975,h:1300,dy:180}, PC={rx:0,ry:0,rz:0,tw:0,tb:0,dy:0,fov:20,cx:960,cy:677.5,h:797};
+    PB={rx:-35,ry:25,rz:-15,tw:15,tb:0,fov:56,cx:310,cy:975,h:1300,dy:330}, PC={rx:0,ry:0,rz:0,tw:0,tb:0,dy:0,fov:20,cx:960,cy:677.5,h:797};
 try{var _q=new URLSearchParams(location.search).get('pb');if(_q)Object.assign(PB,JSON.parse(_q))}catch(e){}
 var PK=[[0,PA],[0.02,PA],[0.11,PA2],[0.17,PB],[0.31,PB],[0.34,PC],[1,PC]];
 function poseAt(p){var PK=[[0,L.PA],[0.02,L.PA],[0.11,L.PA2],[0.17,L.PB],[0.31,L.PB],[0.34,L.PC],[1,L.PC]];for(var i=0;i<PK.length-1;i++){var a=PK[i],b=PK[i+1];if(p<=b[0]){var t=ease(seg(p,a[0],b[0])),o={};for(var k in a[1])o[k]=lerp(a[1][k],b[1][k],t);return o}}return L.PC}
