@@ -110,7 +110,7 @@
 #rumiM .mtrack img{width:150px;height:150px;flex:none}
 #rumiM .mtrack img:nth-child(even){margin-top:36px}
 @keyframes rmq{to{transform:translateX(-50%)}}
-#rumiM .m2{padding:56px 0 48px;background:linear-gradient(180deg,#D8F0FF 0%,#E8F6FF 55%,#fff 100%);text-align:center}
+#rumiM .m2{padding:56px 0 48px;background:#D8F0FF;text-align:center}
 #rumiM h2{font:600 32px/30px Inter;letter-spacing:-.05em;color:var(--g);padding:0 20px;text-wrap:balance}
 #rumiM h2 span{color:#98B0C9}
 #rumiM .mtilt{width:86%;height:auto;margin:24px auto 0}
