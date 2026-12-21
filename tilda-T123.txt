@@ -2,6 +2,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* the hidden Tilda form that actually receives the e-mails */
+#rec7111024703{position:absolute!important;left:-9999px!important;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 #rumi4{--g:#1C2329;--blue:#096CFF;font-family:Inter,system-ui,sans-serif;color:var(--g);background:#fff}
 #rumi4 *{box-sizing:border-box;margin:0}
 #rumi4 .scene{position:relative;height:368vh}
@@ -60,6 +62,8 @@
 #rumi4 .form{left:586px;top:673px;width:748px;height:80px;display:flex;gap:8px}
 #rumi4 .form input{width:480px;height:80px;border:0;border-radius:40px;corner-shape:superellipse(1.4);padding:0 32px;font:400 26px Inter;color:var(--g);background:#fff;outline:none}
 #rumi4 .form button{width:260px;height:80px;border:0;border-radius:40px;corner-shape:superellipse(1.4);background:var(--g);color:#fff;font:500 26px Inter;cursor:pointer}
+#rumi4 .sent{display:none;align-items:center;justify-content:center;background:#fff;color:var(--g);border-radius:40px;corner-shape:superellipse(1.4);font:600 40px/44px Inter;letter-spacing:-.03em}
+#rumi4.isSent .sent{display:flex}#rumi4.isSent #r4form,#rumi4.isSent .agree{visibility:hidden}
 #rumi4 .bimg{display:block}
 #rumi4 .agree{left:586px;top:777px;width:748px;display:flex;justify-content:flex-start;align-items:center;gap:12px;font:400 20px/24px Inter;color:rgba(255,255,255,.85);cursor:pointer}
 #rumi4 .agree input{appearance:none;-webkit-appearance:none;margin:0;width:24px;height:24px;flex:none;border-radius:6px;background:#fff;cursor:pointer;display:grid;place-items:center}
@@ -92,11 +96,11 @@
     <div class="abs bg bg2" id="r4bg2" style="opacity:0"></div>
     <div class="abs bg bg3" id="r4bg3" style="opacity:0"></div>
     <h2 class="abs h72 h2b" id="r4h2" style="opacity:0">Сразу видно,<br><span>что у вас общего</span></h2>
-    <div class="abs chip" data-chip data-x="440" data-y="400" data-r="10.7"><i></i>Дома тихо</div>
-    <div class="abs chip" data-chip data-x="240" data-y="620" data-r="-3"><i></i>Уборка раз в неделю</div>
-    <div class="abs chip" data-chip data-x="300" data-y="714" data-r="-9.8"><i></i>Гости редко</div>
-    <div class="abs chip y" data-chip data-x="1170" data-y="740" data-r="-6.7"><i></i>Днём дома</div>
-    <div class="abs chip y" data-chip data-x="1165" data-y="810" data-r="5.6"><i></i>Отбой после полуночи</div>
+    <div class="abs chip" data-chip data-x="440" data-y="455" data-r="10.7"><i></i>Дома тихо</div>
+    <div class="abs chip" data-chip data-x="240" data-y="675" data-r="-3"><i></i>Уборка раз в неделю</div>
+    <div class="abs chip" data-chip data-x="300" data-y="769" data-r="-9.8"><i></i>Гости редко</div>
+    <div class="abs chip y" data-chip data-x="1170" data-y="795" data-r="-6.7"><i></i>Днём дома</div>
+    <div class="abs chip y" data-chip data-x="1165" data-y="865" data-r="5.6"><i></i>Отбой после полуночи</div>
     <canvas class="abs" id="r4p3" style="left:0;top:0;width:1920px;height:1080px;display:block;pointer-events:none"></canvas>
     <div class="abs circ" data-c="0" style="left:180px;top:880px"></div>
     <div class="abs circ" data-c="1" style="left:444px;top:782px"></div>
@@ -126,6 +130,7 @@
     <p class="abs s4" data-f4>Оставьте почту, и мы напишем, когда откроем подбор</p>
     <label class="abs agree" data-f4><input type="checkbox" form="r4form" required aria-label="Согласие на обработку персональных данных"><span>Даю <a href="#" onclick="return false">согласие на обработку перс. данных</a></span></label>
     <form class="abs form" id="r4form" data-f4 onsubmit="return false"><input type="email" placeholder="Ваша почта" aria-label="Ваша почта"><button type="submit">Записаться</button></form>
+    <div class="abs sent" id="r4sent" data-f4 role="status">Вы в списке</div>
     <img class="abs bimg" data-f4 alt="" data-rumi="b4l.webp" style="left:94px;top:271px;width:269px;height:269px">
     <img class="abs bimg" data-f4 alt="" data-rumi="b4r.webp" style="left:1570px;top:311px;width:211px;height:211px">
     <div class="abs ball" id="r4ball" style="left:261px;top:506px;width:205px;height:205px"><video id="r4bv" muted playsinline loop preload="auto"></video><i class="bshade" id="r4bshade"></i></div>
@@ -154,8 +159,8 @@ var ballEl=document.getElementById('r4ball'), bv=document.getElementById('r4bv')
 var bvOn=false;
 
 /* ---------- the phone: a real 3D model (three.js), the screen is the crisp app screen ---------- */
-var IT0=0;setTimeout(function(){if(!IT0){IT0=performance.now();(function il(){frame();if(performance.now()-IT0<1400)requestAnimationFrame(il)})()}},3000);var lowRes=false, P3=null, cv3=document.getElementById('r4p3'), lastKey='', needR=true;
-import(new URL(BASE+'phone3d.js?v=11',document.baseURI).href).then(function(m){P3=m.createPhone(cv3,BASE+'ph-lenta.webp',{fov:50,onload:function(){sizeP3();needR=true;IT0=performance.now();(function il(){frame();if(performance.now()-IT0<1400)requestAnimationFrame(il);else{needR=true;frame()}})()}});sizeP3();frame()});
+var IT0=0;setTimeout(function(){if(!IT0){IT0=performance.now();(function il(){frame();if(performance.now()-IT0<1600)requestAnimationFrame(il)})()}},3000);var lowRes=false, P3=null, cv3=document.getElementById('r4p3'), lastKey='', needR=true;
+import(new URL(BASE+'phone3d.js?v=11',document.baseURI).href).then(function(m){P3=m.createPhone(cv3,BASE+'ph-lenta.webp',{fov:50,onload:function(){sizeP3();needR=true;IT0=performance.now();(function il(){frame();if(performance.now()-IT0<1600)requestAnimationFrame(il);else{needR=true;frame()}})()}});sizeP3();frame()});
 function sizeP3(){if(!P3)return;var E=Math.ceil(Math.max(0,(stage.clientHeight/S1-AH)/2)+SH);cv3.style.top=(-E)+'px';cv3.style.width=AW+'px';cv3.style.height=(AH+2*E)+'px';P3.art(AW,AH);P3.ext(E);var k=Math.min(2,(window.devicePixelRatio||1))*S1, w=Math.round(Math.min(3600,AW*k)), h=Math.round(w*(AH+2*E)/AW);P3.size(w,h);needR=true}
 var art=R.querySelector('.art'), stage=R.querySelector('.stage'), scene=R.querySelector('.scene');
 var art2=document.getElementById('r4art2'), stage2=R.querySelector('.stage2'), scene2=R.querySelector('.scene2');
@@ -239,7 +244,7 @@ function track(K,p){for(var i=0;i<K.length-1;i++){var a=K[i],b=K[i+1];if(p<=b[0]
 
 /* phone poses: rotations (deg), field of view, and where it sits on the storyboard (centre x/y and height, px) */
 var PA={rx:23,ry:1.5,rz:0,tw:0,tb:0,dy:0,fov:50,cx:960.8,cy:966,h:680}, PA2={rx:23,ry:1.5,rz:0,tw:0,tb:0,dy:0,fov:50,cx:960.8,cy:590,h:680},
-    PB={rx:-35,ry:25,rz:-26,tw:0,tb:0,fov:56,cx:530,cy:860,h:1300,dy:150}, PC={rx:0,ry:0,rz:0,tw:0,tb:0,dy:0,fov:20,cx:960,cy:677.5,h:797};
+    PB={rx:-35,ry:25,rz:-26,tw:0,tb:0,fov:56,cx:530,cy:860,h:1300,dy:215}, PC={rx:0,ry:0,rz:0,tw:0,tb:0,dy:0,fov:20,cx:960,cy:677.5,h:797};
 var PK=[[0,PA],[0.02,PA],[0.11,PA2],[0.17,PB],[0.31,PB],[0.34,PC],[1,PC]];
 function poseAt(p){var PK=[[0,L.PA],[0.02,L.PA],[0.11,L.PA2],[0.17,L.PB],[0.31,L.PB],[0.34,L.PC],[1,L.PC]];for(var i=0;i<PK.length-1;i++){var a=PK[i],b=PK[i+1];if(p<=b[0]){var t=ease(seg(p,a[0],b[0])),o={};for(var k in a[1])o[k]=lerp(a[1][k],b[1][k],t);return o}}return L.PC}
 /* circles: hero → rise (frame 2) → gone up (frame 3) */
@@ -268,12 +273,12 @@ function frame(){
  var p=PE;
  var h=ease(seg(p,0.02,0.10));
  var hu=ease(seg(p,0.02,0.12)); var OY=Math.max(0,(stage.clientHeight/S1-AH)/2); heroEls.forEach(function(e){e.style.transform='translateY('+(-(L.hu+OY)*hu)+'px)'});
- var c1=ease(seg(p,0.02,0.12)), c2=ease(seg(p,0.12,0.16)), itg=IT0?cl((performance.now()-IT0)/1300):0, iog=Math.sin(Math.PI*Math.pow(itg,0.7)), PU=[-1,-1,1,1], PA_=[40,70,70,40];
+ var c1=ease(seg(p,0.02,0.12)), c2=ease(seg(p,0.12,0.16)), itg=IT0?cl((performance.now()-IT0)/1500):0, iog=itg>=1?0:Math.sin(Math.PI*(1-Math.pow(2,-9*itg))/(1-Math.pow(2,-9))), PU=[-1,-1,1,1], PA_=[16,30,30,16];
  circs.forEach(function(e,i){var q=L.CP[i],x=c2>0?lerp(q[1][0],q[2][0],c2):lerp(q[0][0],q[1][0],c1),y=c2>0?lerp(q[1][1],q[2][1],c2):lerp(q[0][1],q[1][1],c1);
   e.style.transform='translate('+(x-q[0][0]+PU[i]*PA_[i]*iog)+'px,'+(y-q[0][1])+'px)';e.style.opacity=1;});
  bgH.style.opacity=1-seg(p,0.02,0.12); bgF.style.opacity=seg(p,0.02,0.12)*(1-seg(p,0.17,0.20)); bg2.style.opacity=seg(p,0.15,0.20); bg3.style.opacity=seg(p,0.34,0.39);
 
- if(P3&&p<0.355){var q=poseAt(p),it=IT0?cl((performance.now()-IT0)/1300):0,io=1-Math.pow(1-it,3);cv3.style.transform=it<1?'translateY('+(220*(1-io)).toFixed(1)+'px)':'';cv3.style.opacity=Math.min(1,it*2);var key=[q.rx,q.ry,q.rz,q.tw,q.tb,q.fov,q.cx,q.cy,q.h,q.dy].map(function(v){return v.toFixed(2)}).join();if(key!==lastKey||needR){lastKey=key;needR=false;P3.fov(q.fov);P3.setPose(q);P3.render();}}
+ if(P3&&p<0.355){var q=poseAt(p),it=IT0?cl((performance.now()-IT0)/1500):0,io=it>=1?1:1-Math.pow(2,-9*it);cv3.style.transformOrigin='50% 75%';cv3.style.transform=it<1?'translateY('+(260*(1-io)).toFixed(1)+'px) scale('+(0.82+0.18*io).toFixed(4)+')':'';cv3.style.opacity=Math.min(1,it*3);var key=[q.rx,q.ry,q.rz,q.tw,q.tb,q.fov,q.cx,q.cy,q.h,q.dy].map(function(v){return v.toFixed(2)}).join();if(key!==lastKey||needR){lastKey=key;needR=false;P3.fov(q.fov);P3.setPose(q);P3.render();}}
  // block 2 heading: shows up behind the phone, then settles at the top
  var hin=ease(seg(p,0.14,0.17)), hup=ease(seg(p,0.17,0.20)), hout=ease(seg(p,0.31,0.34));
  h2.style.opacity=hin*(1-hout); h2.style.transform='translateY('+(124*(1-hup)-60*hout)+'px)';
@@ -323,5 +328,19 @@ addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(f
 addEventListener('scrollend',function(){needR=true;lastKey='';frame();frame2()}); // after a jump from the menu: redraw the phone at its final pose
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fit();sizeP3();needR=true;frame();frame2()});
 frame(); frame2(); window.RUMI4_DBG=function(){return [!!P3,P,PE]};
+})();
+/* e-mail form: hands the address to a hidden Tilda form block on the page (if there is one), then shows «Вы в списке» */
+(function(){var R=document.getElementById('rumi4');if(!R)return;var f=document.getElementById('r4form'),ag=R.querySelector('.agree'),ok=document.getElementById('r4sent'),busy=false;
+ function place(){var top=f.offsetTop,bot=ag.offsetTop+ag.offsetHeight;ok.style.left=f.offsetLeft+'px';ok.style.top=top+'px';ok.style.width=f.offsetWidth+'px';ok.style.height=Math.max(f.offsetHeight,bot-top)+'px'}
+ function done(){busy=false;place();R.classList.add('isSent')}
+ f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;var em=f.querySelector('input[type=email]').value.trim();if(!em)return;busy=true;
+  var tf=[].filter.call(document.querySelectorAll('form'),function(x){return !R.contains(x)&&x.querySelector('input[type=email],input[name=Email],input[name=email]')})[0];
+  if(!tf){done();return}
+  var ti=tf.querySelector('input[type=email],input[name=Email],input[name=email]');ti.value=em;ti.dispatchEvent(new Event('input',{bubbles:true}));
+  [].forEach.call(tf.querySelectorAll('input[type=checkbox]'),function(c){c.checked=true});
+  window.rumiDone=function(){done()};tf.setAttribute('data-success-callback','window.rumiDone');
+  var b=tf.querySelector('[type=submit]');if(b)b.click();else if(tf.requestSubmit)tf.requestSubmit();
+  setTimeout(function(){if(busy)done()},8000)});
+ addEventListener('resize',function(){if(R.classList.contains('isSent'))place()});
 })();
 </script>
