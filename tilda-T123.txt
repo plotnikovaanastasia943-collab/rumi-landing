@@ -333,7 +333,9 @@ frame(); frame2(); window.RUMI4_DBG=function(){return [!!P3,P,PE]};
 /* e-mail form: hands the address to a hidden Tilda form block on the page (if there is one), then shows «Вы в списке» */
 (function(){var R=document.getElementById('rumi4');if(!R)return;var f=document.getElementById('r4form'),ag=R.querySelector('.agree'),ok=document.getElementById('r4sent'),busy=false;
  function place(){var top=f.offsetTop,bot=ag.offsetTop+ag.offsetHeight;ok.style.left=f.offsetLeft+'px';ok.style.top=top+'px';ok.style.width=f.offsetWidth+'px';ok.style.height=Math.max(f.offsetHeight,bot-top)+'px'}
- function done(){busy=false;place();R.classList.add('isSent')}
+ function unlock(){var d=document.documentElement,bd=document.body;[d,bd].forEach(function(el){[].slice.call(el.classList).forEach(function(c){if(/popup|scroll-?lock|locked|t-body_/i.test(c))el.classList.remove(c)});var t=parseInt(el.style.top)||0;if(el.style.position==='fixed'){el.style.position='';el.style.top='';el.style.width='';if(t)scrollTo(0,-t)}el.style.overflow='';el.style.height=''});
+  [].forEach.call(document.querySelectorAll('.t-form-success-popup,.t-popup_show'),function(p){p.classList.remove('t-popup_show');p.style.display='none'})}
+ function done(){busy=false;place();R.classList.add('isSent');var n=0,iv=setInterval(function(){unlock();if(++n>40)clearInterval(iv)},100)}
  f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;var em=f.querySelector('input[type=email]').value.trim();if(!em)return;busy=true;
   var tf=[].filter.call(document.querySelectorAll('form'),function(x){return !R.contains(x)&&x.querySelector('input[type=email],input[name=Email],input[name=email]')})[0];
   if(!tf){done();return}
@@ -341,6 +343,7 @@ frame(); frame2(); window.RUMI4_DBG=function(){return [!!P3,P,PE]};
   [].forEach.call(tf.querySelectorAll('input[type=checkbox]'),function(c){c.checked=true});
   window.rumiDone=function(){done()};tf.setAttribute('data-success-callback','window.rumiDone');
   var b=tf.querySelector('[type=submit]');if(b)b.click();else if(tf.requestSubmit)tf.requestSubmit();
+  var w=0,wv=setInterval(function(){var pp=document.querySelector('.t-form-success-popup');if(busy&&pp&&(pp.classList.contains('t-popup_show')||/popup-showed/.test(document.body.className)))done();if(++w>120)clearInterval(wv)},100);
   setTimeout(function(){if(busy)done()},8000)});
  addEventListener('resize',function(){if(R.classList.contains('isSent'))place()});
 })();
