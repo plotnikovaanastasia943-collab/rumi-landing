@@ -95,7 +95,7 @@
     <div class="abs bg bgF" id="r4bgF" style="opacity:0"></div>
     <div class="abs bg bg2" id="r4bg2" style="opacity:0"></div>
     <div class="abs bg bg3" id="r4bg3" style="opacity:0"></div>
-    <h2 class="abs h72 h2b" id="r4h2" style="opacity:0">Сразу видно,<br><span>что у вас общего</span></h2>
+    <h2 class="abs h72 h2b" id="r4h2" style="opacity:0">Сразу видно,<br><span>что у вас общего в быту</span></h2>
     <div class="abs chip" data-chip data-x="440" data-y="425" data-r="10.7"><i></i>Дома тихо</div>
     <div class="abs chip" data-chip data-x="240" data-y="645" data-r="-3"><i></i>Уборка раз в неделю</div>
     <div class="abs chip" data-chip data-x="300" data-y="739" data-r="-9.8"><i></i>Гости редко</div>
