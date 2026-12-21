@@ -426,8 +426,10 @@ function frame(){
  var h=ease(seg(p,0.02,0.10));
  var hu=ease(seg(p,0.02,0.12)); var OY=Math.max(0,(stage.clientHeight/S1-AH)/2); heroEls.forEach(function(e){e.style.transform='translateY('+(-(L.hu+OY)*hu)+'px)'});
  var c1=ease(seg(p,0.02,0.12)), c2=ease(seg(p,0.12,0.16)), itg=IT0?cl((performance.now()-IT0)/1500):0, iog=itg>=1?0:Math.sin(Math.PI*(1-Math.pow(2,-9*itg))/(1-Math.pow(2,-9))), PU=[-1,-1,1,1], PA_=[16,30,30,16];
- circs.forEach(function(e,i){var q=L.CP[i],x=c2>0?lerp(q[1][0],q[2][0],c2):lerp(q[0][0],q[1][0],c1),y=c2>0?lerp(q[1][1],q[2][1],c2):lerp(q[0][1],q[1][1],c1);
-  e.style.transform='translate('+(x-q[0][0]+PU[i]*PA_[i]*iog)+'px,'+(y-q[0][1])+'px)';e.style.opacity=1;});
+ // circles may only touch: neighbours push each other apart instead of overlapping
+ var CX=[],CY=[];circs.forEach(function(e,i){var q=L.CP[i];CX[i]=(c2>0?lerp(q[1][0],q[2][0],c2):lerp(q[0][0],q[1][0],c1))+PU[i]*PA_[i]*iog;CY[i]=c2>0?lerp(q[1][1],q[2][1],c2):lerp(q[0][1],q[1][1],c1)});
+ for(var it2=0;it2<3;it2++)for(var j=0;j<circs.length-1;j++){var dmin=circs[j].offsetWidth*0.94,ddx=CX[j+1]-CX[j],ddy=CY[j+1]-CY[j],dd=Math.sqrt(ddx*ddx+ddy*ddy)||1;if(dd<dmin){var k=(dmin-dd)/2/dd;CX[j]-=ddx*k;CY[j]-=ddy*k;CX[j+1]+=ddx*k;CY[j+1]+=ddy*k}}
+ circs.forEach(function(e,i){var q=L.CP[i];e.style.transform='translate('+(CX[i]-q[0][0])+'px,'+(CY[i]-q[0][1])+'px)';e.style.opacity=1;});
  bgH.style.opacity=1-seg(p,0.02,0.12); bgF.style.opacity=seg(p,0.02,0.12)*(1-seg(p,0.17,0.20)); bg2.style.opacity=seg(p,0.15,0.20); bg3.style.opacity=seg(p,0.34,0.39);
 
  if(P3&&p<0.355){var q=poseAt(p),it=IT0?cl((performance.now()-IT0)/1500):0,io=it>=1?1:1-Math.pow(2,-9*it);cv3.style.transformOrigin='50% 75%';cv3.style.transform=it<1?'translateY('+(260*(1-io)).toFixed(1)+'px) scale('+(0.82+0.18*io).toFixed(4)+')':'';cv3.style.opacity=Math.min(1,it*3);var key=[q.rx,q.ry,q.rz,q.tw,q.tb,q.fov,q.cx,q.cy,q.h,q.dy].map(function(v){return v.toFixed(2)}).join();if(key!==lastKey||needR){lastKey=key;needR=false;P3.fov(q.fov);P3.setPose(q);P3.render();}}
