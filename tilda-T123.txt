@@ -147,7 +147,7 @@
     <img class="abs logo" alt="руми" data-rumi="rumi-snap.webp" data-go="top" role="link" tabindex="0" aria-label="Наверх">
 </div></div>
 </div>
-<script>window.RUMI_BASE='https://cdn.jsdelivr.net/gh/plotnikovaanastasia943-collab/rumi-landing@ec97dca9c05ac7bab372674e17972776c7a09a8b/assets/';</script>
+<script>window.RUMI_BASE='https://cdn.jsdelivr.net/gh/plotnikovaanastasia943-collab/rumi-landing@8eab2ab3c0ffffaa6bb0612a69944eeaa3289f86/assets/';</script>
 <script>
 (function(){
 var R=document.getElementById('rumi4');
