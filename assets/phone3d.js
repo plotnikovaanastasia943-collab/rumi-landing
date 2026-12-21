@@ -45,7 +45,7 @@ export function createPhone(canvas,screenURL,opt){
  function twist(tw,tb){if(Math.abs(tw-curTW.t)<1e-4&&Math.abs((tb||0)-(curTW.b||0))<1e-4)return;curTW={t:tw,b:tb||0};const k=tw*Math.PI/180/H,kb=(tb||0)*Math.PI/180/H;
   const f=(x,y,z)=>{const a=k*y,c=Math.cos(a),s=Math.sin(a);let X=c*x+s*z,Z=-s*x+c*z;const b=kb*y*y/H,cb=Math.cos(b),sb=Math.sin(b);return [X,cb*y-sb*Z,sb*y+cb*Z]};
   for(const [at,o] of TW){const a=at.array;for(let i=0;i<a.length;i+=3){const r=f(o[i],o[i+1],o[i+2]);a[i]=r[0];a[i+1]=r[1];a[i+2]=r[2]}at.needsUpdate=true}
-  box.forEach((v,i)=>{const o=box0[i],r=f(o.x,o.y,o.z);v.set(r[0],r[1],r[2])})}
+  /* bbox stays untwisted so the phone keeps its place */}
  function proj(){const out=[1e9,1e9,-1e9,-1e9];g.updateMatrixWorld();for(const p of box){const v=p.clone().applyMatrix4(g.matrixWorld).project(cam);const x=(v.x+1)/2*AW,y=(1-v.y)/2*(AH+2*EX)-EX;out[0]=Math.min(out[0],x);out[1]=Math.min(out[1],y);out[2]=Math.max(out[2],x);out[3]=Math.max(out[3],y)}return out}
  // pose: rotations in degrees, target bbox centre (cx,cy) and height h in art px
  function setPose(P){twist(P.tw||0,P.tb||0);g.rotation.set(P.rx*Math.PI/180,P.ry*Math.PI/180,P.rz*Math.PI/180,'YXZ');
