@@ -487,15 +487,13 @@ function frame(){
 /* block 4 → footer: the ball opens up into the whole screen */
 var f4=[].slice.call(R.querySelectorAll('[data-f4]')), flogo=document.getElementById('r4flogo'), fslog=document.getElementById('r4fslog'), flinks=document.getElementById('r4flinks');
 (function floatLoop(){var r=scene2.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)frame2();requestAnimationFrame(floatLoop)})();
-function b3tick(){var p=R._p3;if(p==null)return;var nw=performance.now(),dt=b3tick._t?Math.min(80,nw-b3tick._t):16;b3tick._t=nw;
- var t1=(p>=0.352&&p<0.462)?1:0,t2=p>=0.469?1:0,j1=0,j2=0;
- b3x.forEach(function(e){var s2=e.getAttribute('data-st')==='2',j=s2?j2++:j1++,t=s2?t2:t1;
-  if(e._dx==null){e._dx=960-(e.offsetLeft+e.offsetWidth/2);e._dy=640-(e.offsetTop+e.offsetHeight/2);e._v=0;e._up=0}
-  if(t===1){e._up=0}else if(e._v>0&&!s2&&p>=0.462){e._up=1}else if(e._v>0&&(!s2&&p<0.352||s2&&p<0.469)){e._up=0}
-  e._v=Math.max(0,Math.min(1,e._v+(t?1:-1)*dt/(t?650:400)));
-  var g,op,ty=0;if(e._up){g=1;op=e._v;ty=-50*(1-e._v)}else{g=ease(cl((e._v-j*0.05)/0.75));op=Math.min(1,g*3)}
-  if(R._t3)op=0;var ns=op.toFixed(3)+'|'+g.toFixed(4)+'|'+ty.toFixed(1);if(e._ns===ns)return;e._ns=ns;
-  e.style.opacity=op;e.style.zIndex=(g>=0.999&&e.dataset.z)?22:2;e.style.transform='translate('+(e._dx*(1-g)).toFixed(1)+'px,'+(e._dy*(1-g)+ty).toFixed(1)+'px) rotate('+(e.dataset.r*g)+'deg) scale('+(0.5+0.5*g).toFixed(3)+')';});
+function b3tick(){var p=R._p3;if(p==null)return;var j1=0,j2=0;
+ b3x.forEach(function(e){var s2=e.getAttribute('data-st')==='2',isC=e.classList.contains('b3c'),j=isC?0:(s2?j2++:j1++),a=s2?0.47:0.352,
+  g=isC?ease(seg(p,0.37,0.395)):ease(seg(p,a+j*0.008,a+0.04+j*0.008)),out=s2?0:ease(seg(p,0.455,0.469));
+  if(e._dx==null){e._dx=960-(e.offsetLeft+e.offsetWidth/2);e._dy=640-(e.offsetTop+e.offsetHeight/2)}
+  var op=R._t3?0:(isC?g:Math.min(1,g*3))*(1-out),ns=op.toFixed(3)+'|'+g.toFixed(4)+'|'+out.toFixed(3);if(e._ns===ns)return;e._ns=ns;
+  e.style.opacity=op;e.style.zIndex=isC?22:2;
+  e.style.transform=isC?('translateY('+(-50*out).toFixed(1)+'px) scale('+(0.92+0.08*g).toFixed(3)+')'):('translate('+(e._dx*(1-g)).toFixed(1)+'px,'+(e._dy*(1-g)-50*out).toFixed(1)+'px) rotate('+(e.dataset.r*g)+'deg) scale('+(0.5+0.5*g).toFixed(3)+')');});
 }
 function frame2(){
  var tot=scene2.offsetHeight-stage2.clientHeight, q=cl(-scene2.getBoundingClientRect().top/tot);
