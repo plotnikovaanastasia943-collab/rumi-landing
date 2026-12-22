@@ -56,7 +56,7 @@
 #rumi4 .b3b,#rumi4 .b3w{white-space:nowrap;padding:22px 36px;border-radius:999px;font:500 30px/36px Inter;letter-spacing:-.01em}#rumi4 .b3b{background:#1C2329;color:#fff}#rumi4 .b3w{background:#fff;color:#1C2329;border:1px solid #D3E5F3}
 #rumi4 .scr img{width:100%;height:100%;object-fit:cover;display:block}
 #rumi4 .isl{left:905px;top:310px;width:110px;height:31px;border-radius:16px;background:#000;opacity:0;z-index:21}
-#rumi4 .phr{left:772px;top:284px;width:376px;height:787px;box-sizing:border-box;border:12px solid #0a0b0d;border-radius:56px;box-shadow:0 0 0 3px #5d6168;opacity:0;z-index:20;pointer-events:none}
+#rumi4 .phr{left:770px;top:282px;width:380px;height:791px;box-sizing:border-box;border:14px solid #0a0b0d;border-radius:58px;box-shadow:0 0 0 1px #41454b,0 0 0 2px #52585f,0 0 0 3px rgba(150,165,178,.45);opacity:0;z-index:20;pointer-events:none}
 /* block 4 + footer */
 #rumi4 .scene2{position:relative;height:230vh}
 #rumi4 .stage2{position:sticky;top:0;height:100vh;overflow:hidden;background:#fff}
@@ -381,7 +381,7 @@ function layout(){
  b3s.forEach(function(e){st(e,{left:'40px',width:(AW-80)+'px',top:'170px',font:'600 '+(ph?56:64)+'px/'+(ph?54:60)+'px Inter'})});
  var hh=0;b3s.forEach(function(e){hh=Math.max(hh,e.offsetHeight)});
  var top3=170+hh+40, phT=Math.round(top3+Math.max(0,(AH-top3-793-40)/2)), dx=c-960, dy=phT-281;
- st(document.getElementById('r4ph'),{left:(769+dx)+'px',top:(281+dy)+'px'});st(document.getElementById('r4phr'),{left:(772+dx)+'px',top:(284+dy)+'px'});st(isl,{left:(905+dx)+'px',top:(310+dy)+'px'});
+ st(document.getElementById('r4ph'),{left:(769+dx)+'px',top:(281+dy)+'px'});st(document.getElementById('r4phr'),{left:(770+dx)+'px',top:(282+dy)+'px'});st(isl,{left:(905+dx)+'px',top:(310+dy)+'px'});
  // side screens keep a clear gap from the phone and from each other, scaled down to fit the width
  var G=24, s3=Math.min(1,(AW-48-352-4*G)/926), SLt={'0':[c-176,SL[0][1]+dy,352,763,46,1]};
  [[1,278,603,32,.8],[2,185,400,24,.5]].forEach(function(q,j){var w=q[1]*s3,h=q[2]*s3,cyy=SL[q[0]][1]+q[2]/2+dy,off=176+G+(j?278*s3+G:0);SLt[q[0]]=[c+off,cyy-h/2,w,h,q[3]*s3,q[4]];SLt[-q[0]]=[c-off-w,cyy-h/2,w,h,q[3]*s3,q[4]]});
@@ -486,7 +486,7 @@ function frame2(){
  var D=Math.max(L.dmin,need), x0=L.ball[0],y0=L.ball[1],d0=L.ball[2], x1=cx-D/2,y1=cy-D/2;
  ballEl.style.left=lerp(x0,x1,g)+'px';ballEl.style.top=lerp(y0,y1,g)+'px';ballEl.style.width=ballEl.style.height=lerp(d0,D,g)+'px';
  // until the scroll starts, the ball floats gently on the corner of the card; then it comes forward and opens up
- var tt=performance.now()/1000, fl=1-ease(seg(q,0.02,0.2)); ballEl.style.transform='translate('+(Math.sin(tt*0.9)*18*fl).toFixed(1)+'px,'+(Math.cos(tt*1.15)*14*fl).toFixed(1)+'px)'; ballEl.style.zIndex=q>0.1?5:3;
+ var tt=performance.now()/1000, fl=1-ease(seg(q,0.02,0.2)); var wu=(1-Math.cos(tt*0.3))/2, wx=-(wu*(L.ball[0]-(TALL?16:110))+Math.sin(tt*0.9)*14)*fl; ballEl.style.transform='translate('+wx.toFixed(1)+'px,'+((Math.cos(tt*1.15)*12+(TALL?40:70))*fl).toFixed(1)+'px)'; ballEl.style.zIndex=q>0.06?5:1;
  var up=ease(seg(q,0.12,0.76))*(L.up+Math.max(0,(vh-AH)/2)); var op4=(1-ease(seg(q,0.12,0.40))).toFixed(3); f4.forEach(function(e){e.style.opacity=op4;e.style.transform='translateY('+(-up)+'px)'});
  // the ball is a still photo until the scroll starts, then the film plays in a loop (forward, then back: no jump)
  if(q>0.03&&!bvOn){bvOn=true;try{bv.currentTime=0;var pr=bv.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}
