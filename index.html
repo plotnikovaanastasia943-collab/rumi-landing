@@ -9,7 +9,7 @@
 <style>
 #rumi4{--g:#1C2329;--blue:#096CFF;font-family:Inter,system-ui,sans-serif;color:var(--g);background:#fff}
 #rumi4 *{box-sizing:border-box;margin:0}
-#rumi4 .scene{position:relative;height:368vh}
+#rumi4 .scene{position:relative;height:340vh}
 #rumi4 .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#CDEBFF}
 #rumi4 .art{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
 #rumi4 .abs{position:absolute}
@@ -51,7 +51,12 @@
 #rumi4 .pl .st{position:absolute;display:block;opacity:0}
 #rumi4 .ph{overflow:visible;left:769px;top:281px;width:382px;height:793px;border-radius:59px;background:#2c2e32;opacity:0}
 #rumi4 .ph::after{content:"";position:absolute;left:15px;top:15px;right:15px;bottom:15px;border-radius:46px;background:#EAF4FD}
-#rumi4 .scr{border-radius:32px;overflow:hidden;background:#EAF4FD;opacity:0;will-change:left,top,width,height}
+#rumi4 .scrw{overflow:hidden;opacity:0;background:#EAF4FD}
+#rumi4 .scr{position:absolute;left:0;top:0;width:100%;height:100%;background:#EAF4FD;will-change:transform}
+#rumi4 .b3x{opacity:0;pointer-events:none;will-change:transform,opacity}
+#rumi4 .b3c{border-radius:50%;overflow:hidden;border:4px solid #fff;box-sizing:border-box}#rumi4 .b3c img{width:100%;height:100%;object-fit:cover;display:block}
+#rumi4 .b3k{overflow:hidden;background:#fff;border:1px solid #D3E5F3}#rumi4 .b3k img{display:block;width:100%;height:auto}
+#rumi4 .b3b,#rumi4 .b3w{white-space:nowrap;padding:22px 36px;border-radius:999px;font:500 30px/36px Inter;letter-spacing:-.01em}#rumi4 .b3b{background:#1C2329;color:#fff}#rumi4 .b3w{background:#fff;color:#1C2329;border:1px solid #D3E5F3}
 #rumi4 .scr img{width:100%;height:100%;object-fit:cover;display:block}
 #rumi4 .isl{left:905px;top:310px;width:110px;height:31px;border-radius:16px;background:#000;opacity:0;z-index:21}
 #rumi4 .phr{left:772px;top:284px;width:376px;height:787px;box-sizing:border-box;border:12px solid #0a0b0d;border-radius:56px;box-shadow:0 0 0 3px #5d6168;opacity:0;z-index:20;pointer-events:none}
@@ -197,9 +202,16 @@
 
     <!-- block 3: phone + screens carousel -->
     <div class="abs ph" id="r4ph"></div>
-    <div class="abs scr" data-s="0"><img alt="" data-rumi="ph-lenta.webp"></div>
-    <div class="abs scr" data-s="1"><img alt="" data-rumi="ph-vstrecha.webp"></div>
-    <div class="abs scr" data-s="2"><img alt="" data-rumi="ph-dom.webp?v=2"></div>
+    <div class="abs scrw" id="r4sw"><div class="scr" data-s="0"><img alt="" data-rumi="ph-lenta.webp"></div><div class="scr" data-s="1"><img alt="" data-rumi="ph-vstrecha.webp"></div><div class="scr" data-s="2"><img alt="" data-rumi="ph-dom.webp?v=2"></div></div>
+    <!-- block 3: enlarged pieces of the interface beside the phone -->
+    <div class="abs b3x b3c" data-st="1" data-r="-4" style="left:270px;top:380px;width:360px;height:360px"><img alt="" data-rumi="b3-cafe.webp"></div>
+    <div class="abs b3x b3b" data-st="1" data-r="-6" style="left:200px;top:790px">Отлично, до встречи!</div>
+    <div class="abs b3x b3k" data-st="1" data-r="5" style="left:1300px;top:400px;width:500px;border-radius:32px"><img alt="" data-rumi="b3-meet.webp"></div>
+    <div class="abs b3x b3w" data-st="1" data-r="-4" style="left:1380px;top:850px">Что для вас «чисто»?</div>
+    <div class="abs b3x b3k" data-st="2" data-r="-5" style="left:170px;top:420px;width:540px;border-radius:36px"><img alt="" data-rumi="b3-pair.webp"></div>
+    <div class="abs b3x b3c" data-st="2" data-r="4" style="left:330px;top:620px;width:320px;height:320px"><img alt="" data-rumi="b3-home.webp"></div>
+    <div class="abs b3x b3k" data-st="2" data-r="4" style="left:1270px;top:470px;width:540px;border-radius:28px"><img alt="" data-rumi="b3-quiet.webp"></div>
+    <div class="abs b3x b3k" data-st="2" data-r="-3" style="left:1310px;top:640px;width:540px;border-radius:28px"><img alt="" data-rumi="b3-clean.webp"></div>
     <i class="abs phr" id="r4phr"><i style="position:absolute;left:-20px;top:116px;width:5px;height:33px;border-radius:3px 0 0 3px;background:linear-gradient(90deg,#3e4248,#5d6168)"></i><i style="position:absolute;left:-20px;top:171px;width:5px;height:52px;border-radius:3px 0 0 3px;background:linear-gradient(90deg,#3e4248,#5d6168)"></i><i style="position:absolute;left:-20px;top:239px;width:5px;height:52px;border-radius:3px 0 0 3px;background:linear-gradient(90deg,#3e4248,#5d6168)"></i><i style="position:absolute;left:367px;top:181px;width:5px;height:84px;border-radius:0 3px 3px 0;background:linear-gradient(90deg,#5d6168,#3e4248)"></i></i>
     <i class="abs isl" id="r4isl"></i>
 
@@ -208,9 +220,8 @@
     <a class="abs cta" data-g="hero" href="#zapis" data-go="form">Записаться</a>
 
 
-    <h2 class="abs h72 h3t" data-b3="0">Выбирайте по быту,<br><span>чтобы спорить не о посуде, а о сериалах</span></h2>
-    <h2 class="abs h72 h3t" data-b3="1">Познакомьтесь вживую,<br><span>подберём время и место</span></h2>
-    <h2 class="abs h72 h3t" data-b3="2">Договоритесь на берегу,<br><span>а мы сохраним ваши правила</span></h2>
+    <h2 class="abs h72 h3t" data-b3="0">Познакомьтесь вживую,<br><span>подберём время и место</span></h2>
+    <h2 class="abs h72 h3t" data-b3="1">Договоритесь на берегу,<br><span>а мы сохраним ваши правила</span></h2>
    </div>
   </div>
  </div>
@@ -428,14 +439,14 @@ var bgF=document.getElementById('r4bgF'), bg2=document.getElementById('r4bg2'), 
 var heroEls=[].slice.call(R.querySelectorAll('[data-g=hero]'));
 var h2=document.getElementById('r4h2'), b3s=[].slice.call(R.querySelectorAll('[data-b3]'));
 var chips=[].slice.call(R.querySelectorAll('[data-chip]'));
-var scrs=[].slice.call(R.querySelectorAll('.scr')), ph=document.getElementById('r4ph'), isl=document.getElementById('r4isl');
+var scrs=[].slice.call(R.querySelectorAll('.scr')), sw=document.getElementById('r4sw'), b3x=[].slice.call(R.querySelectorAll('.b3x')), ph=document.getElementById('r4ph'), isl=document.getElementById('r4isl');
 chips.forEach(function(c){c.style.opacity=0});
 fit();
 var P=0, PE=-1, glide=false;
 function glideLoop(){var d=P-PE; if(Math.abs(d)<0.0004){PE=P;glide=false;frame();return} PE+=d*0.4; frame(); requestAnimationFrame(glideLoop)}
 var navAs=[].slice.call(R.querySelectorAll('.hdr nav a'));
 function frame(){
- var tot=scene.offsetHeight-stage.clientHeight; P=cl(-scene.getBoundingClientRect().top/tot)*0.67;
+ var tot=scene.offsetHeight-stage.clientHeight; P=cl(-scene.getBoundingClientRect().top/tot)*0.60;
  if(PE<0)PE=P; if(Math.abs(P-PE)>0.0004&&!glide){glide=true;requestAnimationFrame(glideLoop)}
  // menu: the item of the block on screen stays dark, the other one is muted
  var sr=scene.getBoundingClientRect(), inScene=sr.bottom>innerHeight*0.5, cur=!inScene?'':(P>=0.14&&P<0.34?'about':(P>=0.34?'how':''));
@@ -458,13 +469,15 @@ function frame(){
   e.style.transform='translate('+(e._dx*(1-k))+'px,'+(e._dy*(1-k)-40*hout)+'px) rotate('+(e.dataset.r*k)+'deg) scale('+(L.CK*(0.5+0.5*k))+')';});
  // block 3: still phone with screens carousel
  var on=p>=0.35; cv3.style.opacity=on?0:1; ph.style.opacity=on?1:0; isl.style.opacity=on?1:0; document.getElementById('r4phr').style.opacity=on?1:0;
- var sIn=ease(seg(p,0.35,0.42)), k=ease(seg(p,0.45,0.51))+ease(seg(p,0.56,0.62));
- scrs.forEach(function(e,i){var v=i-k, r=slot(v);
-  e.style.left=r[0]+'px';e.style.top=r[1]+'px';e.style.width=r[2]+'px';e.style.height=r[3]+'px';e.style.borderRadius=r[4]+'px';
-  var side=Math.abs(v)>0.01; e.style.opacity=on?(side?sIn:1)*r[5]:0; e.style.transform=side?'translateX('+(160*(1-sIn))+'px)':'none';
-  e.style.zIndex=Math.round(10-Math.abs(v)*2);});
- var o1=ease(seg(p,0.45,0.48)), i1=ease(seg(p,0.48,0.51)), o2=ease(seg(p,0.56,0.59)), i2=ease(seg(p,0.59,0.62)), b3in=ease(seg(p,0.34,0.38));
- var vis=[b3in*(1-o1),i1*(1-o2),i2], dy=[40*(1-b3in)-40*o1,40*(1-i1)-40*o2,40*(1-i2)];
+ // the phone screen slides: people → meeting → home; nothing leaves the phone
+ var k=ease(seg(p,0.35,0.39))+ease(seg(p,0.46,0.51)), r0=L.SL['0'];
+ sw.style.left=r0[0]+'px';sw.style.top=r0[1]+'px';sw.style.width=r0[2]+'px';sw.style.height=r0[3]+'px';sw.style.borderRadius=r0[4]+'px';sw.style.opacity=on?1:0;
+ scrs.forEach(function(e,i){e.style.transform='translateX('+((i-k)*100).toFixed(3)+'%)'});
+ var i1=ease(seg(p,0.355,0.39)), o1=ease(seg(p,0.45,0.48)), i2=ease(seg(p,0.48,0.51));
+ var vis=[i1*(1-o1),i2], dy=[40*(1-i1)-40*o1,40*(1-i2)];
+ // enlarged interface pieces beside the phone (desktop only)
+ var j1=0,j2=0;b3x.forEach(function(e){var s2=e.getAttribute('data-st')==='2',j=s2?j2++:j1++,a=s2?0.505:0.37,g=ease(seg(p,a+j*0.01,a+0.05+j*0.01)),out=s2?0:ease(seg(p,0.45,0.48));
+  e.style.opacity=TALL?0:(g*(1-out));e.style.transform='translateY('+(60*(1-g)-50*out).toFixed(1)+'px) rotate('+(e.dataset.r*g)+'deg) scale('+(0.85+0.15*g).toFixed(3)+')';});
  b3s.forEach(function(e,i){e.style.opacity=vis[i];e.style.transform='translateY('+dy[i]+'px)'});
  
 }
@@ -489,8 +502,8 @@ function frame2(){
 }
 /* navigation: menu items scroll to their stop frames, «Записаться» goes to the e-mail form */
 function absTop(el){return el.getBoundingClientRect().top+(window.scrollY||pageYOffset)}
-function goY(k){var tot=scene.offsetHeight-stage.clientHeight, at=function(p){return absTop(scene)+Math.round(p/0.67*tot)};
- return k==='top'?absTop(scene):k==='about'?at(0.28):k==='how'?at(0.43):k==='form'?absTop(scene2):null}
+function goY(k){var tot=scene.offsetHeight-stage.clientHeight, at=function(p){return absTop(scene)+Math.round(p/0.60*tot)};
+ return k==='top'?absTop(scene):k==='about'?at(0.28):k==='how'?at(0.41):k==='form'?absTop(scene2):null}
 R.addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(!a||!R.contains(a))return;var k=a.getAttribute('data-go'),y=goY(k);if(y==null)return;
  e.preventDefault();window.scrollTo({top:y,behavior:'smooth'});
  if(k==='form'){var em=R.querySelector('#r4form input[type=email]'),t0=Date.now(),w=function(){if(Math.abs(scrollY-y)<4||Date.now()-t0>2500){try{em.focus({preventScroll:true})}catch(_){}}else requestAnimationFrame(w)};requestAnimationFrame(w);}});
@@ -498,7 +511,9 @@ R.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.ta
 var tick=false;
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;frame();frame2()})}},{passive:true});
 // block 3: the scroll never rests half way between two screens; it settles on the nearest one
-var snapT=0;addEventListener('scroll',function(){clearTimeout(snapT);snapT=setTimeout(function(){var tot=scene.offsetHeight-stage.clientHeight,top=scene.getBoundingClientRect().top;if(!(tot>0)||!scene.offsetParent)return;var p=cl(-top/tot)*0.67,W=[[0.45,0.51],[0.56,0.62]];W.forEach(function(w){if(p>w[0]&&p<w[1]){var pt=(p-w[0]<w[1]-p)?w[0]-0.004:w[1]+0.004;window.scrollTo({top:scrollY+top+pt/0.67*tot,behavior:'smooth'})}})},160)},{passive:true});
+var snapT=0;addEventListener('scroll',function(){clearTimeout(snapT);snapT=setTimeout(function(){var tot=scene.offsetHeight-stage.clientHeight,top=scene.getBoundingClientRect().top;if(!(tot>0)||!scene.offsetParent)return;var p=cl(-top/tot)*0.60,pt=null;
+ if(p>0.36&&p<0.39)pt=0.394; else if(p>0.46&&p<0.51)pt=(p-0.46<0.51-p)?0.456:0.514;
+ if(pt!=null)window.scrollTo({top:scrollY+top+pt/0.60*tot,behavior:'smooth'})},160)},{passive:true});
 addEventListener('scrollend',function(){needR=true;lastKey='';frame();frame2()}); // after a jump from the menu: redraw the phone at its final pose
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fit();sizeP3();needR=true;frame();frame2()});
 frame(); frame2(); window.RUMI4_DBG=function(){return [!!P3,P,PE]};
