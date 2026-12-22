@@ -467,7 +467,7 @@ function frame(){
  // the phone screen slides: people → meeting → home; nothing leaves the phone
  var k=ease(seg(p,0.35,0.39))+ease(seg(p,0.46,0.51)), r0=L.SL['0'];
  sw.style.left=r0[0]+'px';sw.style.top=r0[1]+'px';sw.style.width=r0[2]+'px';sw.style.height=r0[3]+'px';sw.style.borderRadius=r0[4]+'px';sw.style.opacity=on?1:0;
- var o0=ease(seg(p,0.35,0.362)),f1=ease(seg(p,0.362,0.376))*(1-ease(seg(p,0.455,0.469))),f2=ease(seg(p,0.469,0.49));scrs.forEach(function(e,i){e.style.transform='none';e.style.opacity=i===0?1-o0:i===1?f1:f2});
+ var si=p<0.362?0:p<0.469?1:2;if(sw._si!==si){var pv=sw._si;sw._si=si;scrs.forEach(function(e,i){e.style.transform='none';e.style.transition=(pv==null)?'none':'opacity .3s ease';e.style.zIndex=i===si?2:(i===pv?1:0);e.style.opacity=(i===si||i===pv)?1:0;});var cur=scrs[si];if(pv!=null){cur.style.opacity=0;void cur.offsetWidth;cur.style.opacity=1;clearTimeout(sw._tm);sw._tm=setTimeout(function(){scrs.forEach(function(e,i){if(i!==sw._si)e.style.opacity=0})},320)}}
  var i1=ease(seg(p,0.35,0.385)), o1=ease(seg(p,0.455,0.47)), i2=ease(seg(p,0.47,0.49));
  var vis=[i1*(1-o1),i2], dy=[40*(1-i1)-40*o1,40*(1-i2)];
  // enlarged interface pieces beside the phone (desktop only)
