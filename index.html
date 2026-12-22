@@ -520,7 +520,7 @@ addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(f
 // block 3: the scroll never rests half way between two screens; it settles on the nearest one
 var snapT=0,sY0=scrollY,sDir=1;addEventListener('scroll',function(){if(scrollY!==sY0){sDir=scrollY>sY0?1:-1;sY0=scrollY}clearTimeout(snapT);snapT=setTimeout(function(){var tot=scene.offsetHeight-stage.clientHeight,top=scene.getBoundingClientRect().top;if(!(tot>0)||!scene.offsetParent)return;var p=cl(-top/tot)*0.60,pt=null;
  if(p>0.36&&p<0.40)pt=sDir>0?0.405:0.355; else if(p>0.445&&p<0.515)pt=sDir>0?0.52:0.44;
- if(pt!=null)window.scrollTo({top:scrollY+top+pt/0.60*tot,behavior:'smooth'})},320)},{passive:true});
+ if(false&&pt!=null)window.scrollTo({top:scrollY+top+pt/0.60*tot,behavior:'smooth'})},320)},{passive:true});
 addEventListener('scrollend',function(){needR=true;lastKey='';frame();frame2()}); // after a jump from the menu: redraw the phone at its final pose
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fit();sizeP3();needR=true;frame();frame2()});
 frame(); frame2(); window.RUMI4_DBG=function(){return [!!P3,P,PE]};
