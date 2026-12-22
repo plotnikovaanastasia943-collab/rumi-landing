@@ -73,13 +73,14 @@
 #rumi4 .sent{display:none;align-items:center;justify-content:center;text-align:center;background:none;color:#fff;font:600 40px/48px Inter;letter-spacing:-.03em}
 .t-form-success-popup,.t-form-success-popup__wrapper,.t-popup_show.t-form-success-popup{display:none!important}
 #rumi4.isSent .sent{display:flex}#rumi4.isSent #r4form,#rumi4.isSent .agree{visibility:hidden}
-#rumi4 .bimg{display:block}
+#rumi4 .bimg{display:none}
 #rumi4 .agree{left:586px;top:777px;width:748px;display:flex;justify-content:flex-start;align-items:center;gap:12px;font:400 20px/24px Inter;color:rgba(255,255,255,.85);cursor:pointer}
 #rumi4 .agree input{appearance:none;-webkit-appearance:none;margin:0;width:24px;height:24px;flex:none;border-radius:6px;background:#fff;cursor:pointer;display:grid;place-items:center}
 #rumi4 .agree input:checked::after{content:"";width:12px;height:7px;border:solid var(--g);border-width:0 0 2.5px 2.5px;transform:translateY(-2px) rotate(-45deg)}
 #rumi4 .agree input:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #rumi4 .agree a{color:#fff;text-decoration:none}
-#rumi4 .ball{border-radius:50%;overflow:hidden;box-sizing:border-box;border:3px solid #fff;background-size:cover;background-position:center;will-change:left,top,width,height}
+#rumi4 .card,#rumi4 [data-f4]{z-index:2}#rumi4 .fslog,#rumi4 .flogo,#rumi4 .flinks{z-index:6}
+#rumi4 .ball{z-index:3;border-radius:50%;overflow:hidden;box-sizing:border-box;border:3px solid #fff;background-size:cover;background-position:center;will-change:left,top,width,height}
 #rumi4 .ball video{display:block;width:100%;height:100%;object-fit:cover}
 #rumi4 .bshade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
 #rumi4 .flogo{left:calc(var(--p40,40px) - var(--ex,0px));top:calc(1080px + var(--ey,0px) - var(--p40,40px) - 72px);width:160px;opacity:0}
@@ -358,7 +359,7 @@ function fit(){
  layout();}
 function layout(){
  var c=AW/2, ph=AW===800;
- if(!TALL){L={PA:PA,PA2:PA2,PB:PB,PC:PC,CP:CP,SL:SL,CK:1.08,CC:[960,560],hu:640,ball:[261,506,205],bc:[960,480],up:900,dmin:2424};
+ if(!TALL){L={PA:PA,PA2:PA2,PB:PB,PC:PC,CP:CP,SL:SL,CK:1.08,CC:[960,560],hu:640,ball:[1640,730,260],bc:[960,480],up:900,dmin:2424};
   chips.forEach(function(c){c.style.left=c.dataset.x+'px';c.style.top=c.dataset.y+'px';c._dx=960-(+c.dataset.x+c.offsetWidth/2);c._dy=560-(+c.dataset.y+30)});return}
  // header: logo + «Записаться»; on tablets the menu stays
  var hdr=R.querySelector('.hdr'), nav=R.querySelector('.hdr nav'), pill=R.querySelector('.hdr .pill'), logo=R.querySelector('.fin .logo');
@@ -396,7 +397,7 @@ function layout(){
  // block 4: the blue card with everything stacked; the small ball then opens into the footer
  var cT=170, cardEl=R.querySelector('.card'), h4=R.querySelector('.h4'), s4=R.querySelector('.s4'), form=document.getElementById('r4form'), agree=R.querySelector('.agree');
  var bl=R.querySelector('img[data-rumi="b4l.webp"]'), br=R.querySelector('img[data-rumi="b4r.webp"]');
- var dL=ph?210:250, dS=ph?150:180, ballP=[56+dL-40,cT+40+dL-50,dS];
+ var dL=ph?210:250, dS=ph?150:180, ballP=[AW-32-dS*0.8,cT-dS*0.45,dS];
  st(bl,{left:'56px',top:(cT+40)+'px',width:dL+'px',height:dL+'px'});st(br,{left:(AW-56-dS)+'px',top:(cT+24)+'px',width:dS+'px',height:dS+'px'});
  st(ballEl,{left:ballP[0]+'px',top:ballP[1]+'px',width:dS+'px',height:dS+'px'});
  var y=ballP[1]+dS+56;
@@ -406,7 +407,7 @@ function layout(){
  [].forEach.call(form.children,function(e){st(e,{width:'100%',height:'100px',borderRadius:'50px',font:(e.tagName==='BUTTON'?'500':'400')+' 32px Inter'})});y+=216+28;
  st(agree,{left:'56px',top:y+'px',width:(AW-112)+'px',font:'400 26px/32px Inter',gap:'16px'});
  [].forEach.call(agree.querySelectorAll('input'),function(e){st(e,{width:'32px',height:'32px',borderRadius:'8px'})});y+=agree.offsetHeight+64;
- st(cardEl,{left:'32px',top:cT+'px',width:(AW-64)+'px',height:(y-cT)+'px',borderRadius:'64px'});
+ st(cardEl,{left:'32px',top:cT+'px',width:(AW-64)+'px',height:(y-cT)+'px',borderRadius:'64px'}); ballP[1]=y-dS*0.62; ballP[0]=AW-32-dS*0.85;
  // footer
  var fl=document.getElementById('r4flinks'), fo=document.getElementById('r4flogo');
  st(fl,{left:'calc(var(--p40) - var(--ex,0px))',right:'auto',width:'calc('+AW+'px - 2*var(--p40))',flexWrap:'wrap',gap:'24px 32px',font:'400 28px/36px Inter'});
@@ -483,6 +484,7 @@ function frame(){
 }
 /* block 4 → footer: the ball opens up into the whole screen */
 var f4=[].slice.call(R.querySelectorAll('[data-f4]')), flogo=document.getElementById('r4flogo'), fslog=document.getElementById('r4fslog'), flinks=document.getElementById('r4flinks');
+(function floatLoop(){var r=scene2.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)frame2();requestAnimationFrame(floatLoop)})();
 function frame2(){
  var tot=scene2.offsetHeight-stage2.clientHeight, q=cl(-scene2.getBoundingClientRect().top/tot);
  var g=ease(seg(q,0.12,0.82));
@@ -492,6 +494,8 @@ function frame2(){
  need=2*Math.hypot(vw/2+40, Math.max(cy,AH-cy)+(vh-AH)/2+40)/0.97;
  var D=Math.max(L.dmin,need), x0=L.ball[0],y0=L.ball[1],d0=L.ball[2], x1=cx-D/2,y1=cy-D/2;
  ballEl.style.left=lerp(x0,x1,g)+'px';ballEl.style.top=lerp(y0,y1,g)+'px';ballEl.style.width=ballEl.style.height=lerp(d0,D,g)+'px';
+ // until the scroll starts, the ball floats gently on the corner of the card; then it comes forward and opens up
+ var tt=performance.now()/1000, fl=1-ease(seg(q,0.02,0.2)); ballEl.style.transform='translate('+(Math.sin(tt*0.9)*18*fl).toFixed(1)+'px,'+(Math.cos(tt*1.15)*14*fl).toFixed(1)+'px)'; ballEl.style.zIndex=q>0.1?5:3;
  var up=ease(seg(q,0.12,0.76))*(L.up+Math.max(0,(vh-AH)/2)); var op4=(1-ease(seg(q,0.12,0.40))).toFixed(3); f4.forEach(function(e){e.style.opacity=op4;e.style.transform='translateY('+(-up)+'px)'});
  // the ball is a still photo until the scroll starts, then the film plays in a loop (forward, then back: no jump)
  if(q>0.03&&!bvOn){bvOn=true;try{bv.currentTime=0;var pr=bv.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}
