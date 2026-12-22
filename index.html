@@ -473,11 +473,11 @@ function frame(){
  // the phone screen slides: people → meeting → home; nothing leaves the phone
  var k=ease(seg(p,0.35,0.39))+ease(seg(p,0.46,0.51)), r0=L.SL['0'];
  sw.style.left=r0[0]+'px';sw.style.top=r0[1]+'px';sw.style.width=r0[2]+'px';sw.style.height=r0[3]+'px';sw.style.borderRadius=r0[4]+'px';sw.style.opacity=on?1:0;
- scrs.forEach(function(e,i){e.style.transform='translateX('+((i-k)*100).toFixed(3)+'%)'});
- var i1=ease(seg(p,0.355,0.39)), o1=ease(seg(p,0.45,0.48)), i2=ease(seg(p,0.48,0.51));
+ var f1=ease(seg(p,0.35,0.375)),f2=ease(seg(p,0.46,0.51));scrs.forEach(function(e,i){e.style.transform='none';e.style.opacity=i===0?1:i===1?f1:f2});
+ var i1=ease(seg(p,0.35,0.385)), o1=ease(seg(p,0.45,0.48)), i2=ease(seg(p,0.48,0.51));
  var vis=[i1*(1-o1),i2], dy=[40*(1-i1)-40*o1,40*(1-i2)];
  // enlarged interface pieces beside the phone (desktop only)
- var j1=0,j2=0;b3x.forEach(function(e){var s2=e.getAttribute('data-st')==='2',j=s2?j2++:j1++,a=s2?0.505:0.37,g=ease(seg(p,a+j*0.01,a+0.05+j*0.01)),out=s2?0:ease(seg(p,0.45,0.48));
+ var j1=0,j2=0;b3x.forEach(function(e){var s2=e.getAttribute('data-st')==='2',j=s2?j2++:j1++,a=s2?0.505:0.355,g=ease(seg(p,a+j*0.01,a+0.05+j*0.01)),out=s2?0:ease(seg(p,0.45,0.48));
   e.style.opacity=TALL?0:(g*(1-out));e.style.transform='translateY('+(60*(1-g)-50*out).toFixed(1)+'px) rotate('+(e.dataset.r*g)+'deg) scale('+(0.85+0.15*g).toFixed(3)+')';});
  b3s.forEach(function(e,i){e.style.opacity=vis[i];e.style.transform='translateY('+dy[i]+'px)'});
  
