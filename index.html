@@ -378,7 +378,9 @@ function layout(){
  var hh=0;b3s.forEach(function(e){hh=Math.max(hh,e.offsetHeight)});
  var top3=170+hh+40, phT=Math.round(top3+Math.max(0,(AH-top3-793-40)/2)), dx=c-960, dy=phT-281;
  st(document.getElementById('r4ph'),{left:(769+dx)+'px',top:(281+dy)+'px'});st(document.getElementById('r4phr'),{left:(772+dx)+'px',top:(284+dy)+'px'});st(isl,{left:(905+dx)+'px',top:(310+dy)+'px'});
- var kx=ph?0.62:0.75, SLt={};for(var k in SL){var r=SL[k];SLt[k]=[c+(r[0]+r[2]/2-960)*kx-r[2]/2,r[1]+dy,r[2],r[3],r[4],r[5]]}
+ // side screens keep a clear gap from the phone and from each other, scaled down to fit the width
+ var G=24, s3=Math.min(1,(AW-48-352-4*G)/926), SLt={'0':[c-176,SL[0][1]+dy,352,763,46,1]};
+ [[1,278,603,32,.8],[2,185,400,24,.5]].forEach(function(q,j){var w=q[1]*s3,h=q[2]*s3,cyy=SL[q[0]][1]+q[2]/2+dy,off=176+G+(j?278*s3+G:0);SLt[q[0]]=[c+off,cyy-h/2,w,h,q[3]*s3,q[4]];SLt[-q[0]]=[c-off-w,cyy-h/2,w,h,q[3]*s3,q[4]]});
  var PCt={rx:0,ry:0,rz:0,tw:0,tb:0,dy:0,fov:20,cx:c,cy:phT+396.5,h:797};
  // block 4: the blue card with everything stacked; the small ball then opens into the footer
  var cT=170, cardEl=R.querySelector('.card'), h4=R.querySelector('.h4'), s4=R.querySelector('.s4'), form=document.getElementById('r4form'), agree=R.querySelector('.agree');
@@ -495,6 +497,8 @@ R.addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(!a
 R.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('img[data-go]')){e.preventDefault();e.target.click()}});
 var tick=false;
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;frame();frame2()})}},{passive:true});
+// block 3: the scroll never rests half way between two screens; it settles on the nearest one
+var snapT=0;addEventListener('scroll',function(){clearTimeout(snapT);snapT=setTimeout(function(){var tot=scene.offsetHeight-stage.clientHeight,top=scene.getBoundingClientRect().top;if(!(tot>0)||!scene.offsetParent)return;var p=cl(-top/tot)*0.67,W=[[0.45,0.51],[0.56,0.62]];W.forEach(function(w){if(p>w[0]&&p<w[1]){var pt=(p-w[0]<w[1]-p)?w[0]-0.004:w[1]+0.004;window.scrollTo({top:scrollY+top+pt/0.67*tot,behavior:'smooth'})}})},160)},{passive:true});
 addEventListener('scrollend',function(){needR=true;lastKey='';frame();frame2()}); // after a jump from the menu: redraw the phone at its final pose
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fit();sizeP3();needR=true;frame();frame2()});
 frame(); frame2(); window.RUMI4_DBG=function(){return [!!P3,P,PE]};
